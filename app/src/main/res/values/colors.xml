@@ -2,4 +2,35 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Stitch HandSight Design System -->
+    <color name="hs_primary">#FF0D9488</color>
+    <color name="hs_primary_dark">#FF00685F</color>
+    <color name="hs_primary_tint">#FFE6F7F5</color>
+
+    <color name="hs_background">#FFF8FAFC</color>
+    <color name="hs_surface">#FFFFFFFF</color>
+    <color name="hs_surface_variant">#FFEFF4FF</color>
+    <color name="hs_outline">#FFE2E8F0</color>
+
+    <color name="hs_text_primary">#FF0B1C30</color>
+    <color name="hs_text_secondary">#FF475569</color>
+    <color name="hs_text_muted">#FF64748B</color>
+
+    <!-- Status Badges -->
+    <color name="hs_success">#FF10B981</color>
+    <color name="hs_success_bg">#FFD1FAE5</color>
+    <color name="hs_success_text">#FF065F46</color>
+
+    <color name="hs_warning">#FFF59E0B</color>
+    <color name="hs_warning_bg">#FFFEF3C7</color>
+    <color name="hs_warning_text">#FF92400E</color>
+
+    <color name="hs_error">#FFBA1A1A</color>
+    <color name="hs_error_bg">#FFFFDAD6</color>
+    <color name="hs_error_text">#FF93000A</color>
+
+    <!-- Camera Viewfinder -->
+    <color name="hs_camera_bg">#FF0F172A</color>
+    <color name="hs_camera_overlay">#80000000</color>
 </resources>

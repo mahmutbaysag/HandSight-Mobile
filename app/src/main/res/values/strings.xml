@@ -1,3 +1,51 @@
 <resources>
-    <string name="app_name">HandSightApp</string>
+    <string name="app_name">HandSight</string>
+    <string name="profile_chip_sample">Ahmet, 24</string>
+    <string name="privacy_badge">Cihaz İçi Analiz</string>
+
+    <!-- Ana Sayfa -->
+    <string name="hero_title">Yeni Tırnak Taraması</string>
+    <string name="hero_subtitle">İyi ışıkta, ojesiz tırnak fotoğrafı ile görsel bulgu analizi</string>
+    <string name="btn_open_camera">Kamerayı Aç</string>
+    <string name="btn_pick_gallery">Galeriden Seç</string>
+    <string name="recent_scans_title">Son Taramalar</string>
+    <string name="status_no_findings">Bulgu Yok</string>
+    <string name="status_medium">Orta Önem</string>
+    <string name="sample_date_1">19 Aralık 2026</string>
+    <string name="sample_date_2">12 Aralık 2026</string>
+    <string name="sample_scan_desc_1">Tırnak yüzeyinde belirgin bulgu saptanmadı</string>
+    <string name="sample_scan_desc_2">Terry tırnağı görsel benzerliği</string>
+
+    <!-- Alt Menü -->
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Tırnak Çekimi -->
+    <string name="capture_title">Tırnak Çekimi</string>
+    <string name="capture_guide_text">Ojesiz tırnağı çerçeve içine hizalayın</string>
+    <string name="quality_light_ok">Işık: Uygun</string>
+    <string name="quality_focus_ok">Netlik: İyi</string>
+    <string name="capture_tips_msg">Doğal veya beyaz ışıkta, tırnak yüzeyi net ve ojesiz olacak şekilde çekim yapın.</string>
+
+    <!-- Tarama Sonucu -->
+    <string name="result_title">Tarama Sonucu</string>
+    <string name="result_findings_header">Tespit Edilen Görsel Bulgular</string>
+    <string name="sample_finding_title">Terry Tırnağı</string>
+    <string name="sample_finding_badge">ORTA ÖNEM</string>
+    <string name="sample_finding_conf">Görsel Benzerlik: %82</string>
+    <string name="sample_finding_dept">Önerilen Bölüm: Dahiliye</string>
+    <string name="sample_finding_desc">Bu bulgu bazı durumlarda karaciğer veya diyabetle ilişkili olabilir ancak başka nedenleri de vardır. Bir doktora danışmanız önerilir.</string>
+    <string name="btn_save_history">Geçmişe Kaydet</string>
+    <string name="msg_saved_toast">Tarama sonucu geçmişe kaydedildi (örnek).</string>
+
+    <!-- Sabit Uyarılar (Değişmez Kurallar) -->
+    <string name="disclaimer_non_diagnostic">Bu uygulama tıbbi tanı koymaz, yalnızca görsel bulgu raporu sunar.</string>
+    <string name="disclaimer_emergency">Nefes darlığı, göğüs ağrısı, yüksek ateş, bilinç bulanıklığı gibi şikayetleriniz varsa uygulamayı beklemeden acile başvurun.</string>
+
+    <!-- Geçmiş & Ayarlar Yer Tutucuları -->
+    <string name="history_subtitle">Önceki tırnak taramalarınız cihazda güvenle saklanır.</string>
+    <string name="settings_title">Ayarlar ve Gizlilik</string>
+    <string name="settings_privacy_desc">Tüm görüntüler ve analiz sonuçları yalnızca cihazınızda tutulur; sunucuya gönderilmez.</string>
+    <string name="settings_model_info">Aktif Model: Tırnak Sınıflandırıcı (TFLite - Hazırlanıyor)</string>
 </resources>

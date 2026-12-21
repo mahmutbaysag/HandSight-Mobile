@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HandSightApp">
         <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+        <activity
             android:name=".ScanResultActivity"
             android:exported="false" />
         <activity
@@ -19,6 +22,10 @@
             android:exported="false" />
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

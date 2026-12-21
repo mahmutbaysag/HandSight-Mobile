@@ -1,0 +1,119 @@
+[
+  {
+    "id": "BEAU_CIZGILERI",
+    "displayName": "Beau Çizgileri",
+    "severity": "DUSUK",
+    "departments": ["Aile Hekimi", "Dahiliye"],
+    "description": "Tırnakta enine çukur çizgi görünümü. Geçirilmiş ağır hastalık, ateşli dönem veya travma sonrası görülebilir; kesin değerlendirme için hekime danışılması önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "CLUBBING",
+    "displayName": "Çomak Parmak (Clubbing)",
+    "severity": "YUKSEK",
+    "departments": ["Göğüs Hastalıkları", "Kardiyoloji"],
+    "description": "Tırnakta kubbeleşme ve parmak ucunda kalınlaşma görünümü. Bu bulgu üstten çekimde kesinleşmez; bazı durumlarda akciğer veya kalp sorunlarıyla ilişkili olabilir. Bir doktora danışmanız önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "KOILONISI",
+    "displayName": "Kaşık Tırnak (Koilonişi)",
+    "severity": "DUSUK",
+    "departments": ["Aile Hekimi", "Dahiliye"],
+    "description": "Tırnak yüzeyinin içe doğru çukurlaşması. Bazı durumlarda demir eksikliği veya mekanik etkenlerle ilişkili olabilir; başka nedenleri de vardır.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "LINDSAY_TIRNAGI",
+    "displayName": "Lindsay Tırnağı (Yarı-Yarı Tırnak)",
+    "severity": "ORTA",
+    "departments": ["Dahiliye", "Nefroloji"],
+    "description": "Tırnağın dip kısmının beyaz, uç kısmının koyu/kahverengi görünmesi. Bazı durumlarda böbrek fonksiyonlarıyla ilişkili olabilir ancak eğitim verisi sınırlı olduğu için dikkatli yorumlanmalıdır.",
+    "lowDataWarning": true,
+    "enabled": true
+  },
+  {
+    "id": "MAVI_PARMAK",
+    "displayName": "Mavi / Morumsu Tırnak Yatağı",
+    "severity": "YUKSEK",
+    "departments": ["Kardiyoloji", "Göğüs Hastalıkları"],
+    "description": "Parmak ucu veya tırnak yatağında mavimsi/morumsu renk değişimi. Soğuk ortam veya dolaşım kaynaklı olabilir; kalıcıysa gecikmeden hekime başvurulması önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "MELANONISI",
+    "displayName": "Melanonişi (Koyu Çizgi / Leke)",
+    "severity": "YUKSEK",
+    "departments": ["Dermatoloji"],
+    "description": "Tırnakta koyu renkli çizgi veya pigment lekesi görünümü. Çoğu zaman iyi huylu olabilir ancak dermatolojik ayırıcı değerlendirme önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "MUEHRCKE_CIZGILERI",
+    "displayName": "Muehrcke Çizgileri",
+    "severity": "ORTA",
+    "departments": ["Dahiliye"],
+    "description": "Tırnakta yatay beyaz çift çizgi görünümü. Bazı durumlarda albümin düzeyi veya metabolik durumlarla ilişkili olabilir; başka nedenleri de vardır.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "ONIKOGRIFOZ",
+    "displayName": "Onikogrifoz (Kalınlaşmış Kıvrık Tırnak)",
+    "severity": "DUSUK",
+    "departments": ["Dermatoloji"],
+    "description": "Tırnağın kalınlaşması, sertleşmesi ve kıvrık şekil alması. Genellikle travma, yaşlılık veya dolaşım etkenleriyle ilişkili olabilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "PITTING",
+    "displayName": "Tırnakta Nokta Çukurlar (Pitting)",
+    "severity": "DUSUK",
+    "departments": ["Dermatoloji", "Romatoloji"],
+    "description": "Tırnak yüzeyinde küçük nokta şeklinde çukurlaşmalar. Bazı durumlarda sedef veya cilt/eklem durumlarıyla ilişkili olabilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "SAGLIKLI",
+    "displayName": "Belirgin Bulgu Tespit Edilmedi",
+    "severity": "DUSUK",
+    "departments": [],
+    "description": "Görsel analizde belirgin bir tırnak bulgusu saptanmadı. Bulgu tespit edilmemesi sağlıklı olduğunuz anlamına gelmez; şikayetiniz varsa doktora başvurun.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "SPLINTER_KANAMA",
+    "displayName": "Splinter Kanama (İnce Çizgisel İz)",
+    "severity": "ORTA",
+    "departments": ["Dahiliye", "Kardiyoloji"],
+    "description": "Tırnak altında ince çizgi şeklinde koyu/kırmızımsı iz. Çoğunlukla küçük travmalardan kaynaklanabilir, nadiren sistemik durumlarla ilişkili olabilir; eğitim verisi sınırlıdır.",
+    "lowDataWarning": true,
+    "enabled": true
+  },
+  {
+    "id": "TERRY_TIRNAGI",
+    "displayName": "Terry Tırnağı",
+    "severity": "ORTA",
+    "departments": ["Dahiliye", "Gastroenteroloji"],
+    "description": "Tırnağın büyük kısmının beyaz, ucunun ince pembe şerit şeklinde görünmesi. Bazı durumlarda karaciğer, kalp veya diyabetle ilişkili olabilir ama başka nedenleri de çoktur. Bir doktora danışmanız önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  },
+  {
+    "id": "TIRNAK_MANTARI",
+    "displayName": "Tırnak Mantarı Şüphesi (Onikomikoz)",
+    "severity": "DUSUK",
+    "departments": ["Dermatoloji"],
+    "description": "Tırnakta sararma, kalınlaşma veya kırılganlık görünümü. Mantar enfeksiyonu veya benzer tırnak bozukluklarıyla ilişkili olabilir; dermatoloji değerlendirmesi önerilir.",
+    "lowDataWarning": false,
+    "enabled": true
+  }
+]

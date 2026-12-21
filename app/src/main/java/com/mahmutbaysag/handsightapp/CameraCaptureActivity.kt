@@ -13,10 +13,13 @@ import androidx.core.view.WindowInsetsCompat
 class CameraCaptureActivity : AppCompatActivity() {
 
     private val pickImageLauncher = registerForActivityResult(
-        ActivityResultContracts.GetContent()
+        ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
-            startActivity(Intent(this, ScanResultActivity::class.java))
+            val intent = Intent(this, ScanResultActivity::class.java).apply {
+                putExtra("image_uri", uri.toString())
+            }
+            startActivity(intent)
             finish()
         }
     }
@@ -40,12 +43,12 @@ class CameraCaptureActivity : AppCompatActivity() {
         }
 
         findViewById<ImageButton>(R.id.btnCaptureGallery).setOnClickListener {
-            pickImageLauncher.launch("image/*")
+            pickImageLauncher.launch(arrayOf("image/*"))
         }
 
         findViewById<ImageButton>(R.id.btnShutter).setOnClickListener {
-            startActivity(Intent(this, ScanResultActivity::class.java))
-            finish()
+            Toast.makeText(this, "Canlı kamera bir sonraki adımda eklenecek; şimdilik galeriden görsel seçebilirsiniz.", Toast.LENGTH_SHORT).show()
+            pickImageLauncher.launch(arrayOf("image/*"))
         }
 
         findViewById<ImageButton>(R.id.btnCaptureTips).setOnClickListener {

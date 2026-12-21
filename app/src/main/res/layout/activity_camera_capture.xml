@@ -6,6 +6,16 @@
     android:layout_height="match_parent"
     android:background="@color/hs_camera_bg">
 
+    <!-- CameraX Canlı Önizleme -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/captureBottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- Üst Şeffaf Bar -->
     <LinearLayout
         android:id="@+id/captureTopBar"
@@ -77,7 +87,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/captureTopBar" />
 
-    <!-- Canlı Kalite Kontrol Rozetleri -->
+    <!-- Kalite Kontrol Rozetleri -->
     <LinearLayout
         android:id="@+id/qualityBadgesRow"
         android:layout_width="wrap_content"

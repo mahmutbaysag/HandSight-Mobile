@@ -42,18 +42,16 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
+    implementation("androidx.exifinterface:exifinterface:1.4.0")
 
-    // TensorFlow Lite (cihaz ici cikarim)
     implementation("org.tensorflow:tensorflow-lite:2.16.1")
 
-    // CameraX (canli kamera onizleme ve fotograf cekimi)
     val cameraxVersion = "1.4.2"
     implementation("androidx.camera:camera-core:$cameraxVersion")
     implementation("androidx.camera:camera-camera2:$cameraxVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
 
-    // Room & Coroutines (ders ornekleriyle uyumlu)
     implementation("androidx.room:room-runtime:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")

@@ -3,6 +3,7 @@ package com.mahmutbaysag.handsightapp
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -14,6 +15,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
@@ -128,25 +130,37 @@ class ScanResultActivity : AppCompatActivity() {
 
                 val result = withContext(Dispatchers.Default) {
                     val classifier = NailClassifier(this@ScanResultActivity)
-                    val out = classifier.classify(bitmap)
+                    val res = classifier.classify(bitmap, centerCropRatio = 1.0f)
                     classifier.close()
-                    out
+                    res
                 }
 
                 val repo = FindingsRepository(this@ScanResultActivity)
                 val top = result.topPrediction
                 val finding = repo.getFinding(top.labelId)
+                val isLowConfidence = top.confidence < 0.50f && top.labelId != "SAGLIKLI"
 
-                currentFindingId = top.labelId
-                currentConfidence = top.confidence
-                currentTitle = finding?.displayName ?: top.labelId
-                currentSeverity = finding?.severity ?: "DUSUK"
-                currentDepartment = if (finding != null && finding.departments.isNotEmpty()) {
-                    "Önerilen Bölüm: ${finding.departments.joinToString(", ")}"
+                findViewById<View>(R.id.cardDebugCompare).visibility = View.GONE
+
+                if (isLowConfidence) {
+                    currentFindingId = "BELIRSIZ"
+                    currentConfidence = top.confidence
+                    currentTitle = "Belirgin Bulgu Saptanmadı"
+                    currentSeverity = "DUSUK"
+                    currentDepartment = "Önerilen Bölüm: Gerekirse Yeniden Çekim / Genel Kontrol"
+                    currentDescription = "Model güveni düşük (%${(top.confidence * 100).toInt()}). Daha net sonuç için tek tırnağı aydınlık bir ortamda, arka planı sade tutarak yakından çekin."
                 } else {
-                    "Önerilen Bölüm: Genel Kontrol"
+                    currentFindingId = top.labelId
+                    currentConfidence = top.confidence
+                    currentTitle = finding?.displayName ?: top.labelId
+                    currentSeverity = finding?.severity ?: "DUSUK"
+                    currentDepartment = if (finding != null && finding.departments.isNotEmpty()) {
+                        "Önerilen Bölüm: ${finding.departments.joinToString(", ")}"
+                    } else {
+                        "Önerilen Bölüm: Genel Kontrol"
+                    }
+                    currentDescription = finding?.description ?: getString(R.string.disclaimer_non_diagnostic)
                 }
-                currentDescription = finding?.description ?: getString(R.string.disclaimer_non_diagnostic)
 
                 txtInferenceInfo.text = "Cihaz İçi Analiz (${result.inferenceTimeMs} ms)"
                 txtTitle.text = currentTitle
@@ -155,9 +169,13 @@ class ScanResultActivity : AppCompatActivity() {
                 txtDescription.text = currentDescription
                 applySeverityBadge(txtOverallStatus, txtSeverity, currentSeverity, currentFindingId)
 
-                if (currentConfidence < 0.70f) {
+                val secondConf = result.top3.getOrNull(1)?.confidence ?: 0f
+                if (isLowConfidence) {
                     txtLowDataWarning.visibility = View.VISIBLE
-                    txtLowDataWarning.text = "Emin değilim (güven: %${(currentConfidence * 100).toInt()}). Daha iyi ışıkta tekrar çekmeyi deneyin."
+                    txtLowDataWarning.text = "Düşük güven (%${(top.confidence * 100).toInt()}). En yakın aday: ${finding?.displayName ?: top.labelId}. Tek tırnağı daha yakından çekmeyi deneyin."
+                } else if (currentConfidence < 0.70f || (currentConfidence - secondConf) < 0.15f) {
+                    txtLowDataWarning.visibility = View.VISIBLE
+                    txtLowDataWarning.text = "Emin değilim (güven: %${(currentConfidence * 100).toInt()}). Tek tırnağı daha yakından ve iyi ışıkta çekmeyi deneyin."
                 } else if (finding?.lowDataWarning == true) {
                     txtLowDataWarning.visibility = View.VISIBLE
                     txtLowDataWarning.text = "Not: Bu sınıfın eğitim verisi sınırlıdır; sonuç kesin değildir, hekim değerlendirmesi önerilir."
@@ -195,11 +213,11 @@ class ScanResultActivity : AppCompatActivity() {
     }
 
     private fun applySeverityBadge(overall: TextView, badge: TextView, severity: String, findingId: String) {
-        if (findingId == "SAGLIKLI") {
-            overall.text = getString(R.string.status_no_findings)
+        if (findingId == "SAGLIKLI" || findingId == "BELIRSIZ") {
+            overall.text = if (findingId == "SAGLIKLI") getString(R.string.status_no_findings) else "DÜŞÜK GÜVEN"
             overall.setBackgroundResource(R.drawable.bg_pill_success)
             overall.setTextColor(getColor(R.color.hs_success_text))
-            badge.text = "BULGU YOK"
+            badge.text = if (findingId == "SAGLIKLI") "BULGU YOK" else "BELİRSİZ"
             badge.setBackgroundResource(R.drawable.bg_pill_success)
             badge.setTextColor(getColor(R.color.hs_success_text))
             return
@@ -228,7 +246,26 @@ class ScanResultActivity : AppCompatActivity() {
             options.inJustDecodeBounds = false
             options.inSampleSize = sampleSize
             options.inPreferredConfig = Bitmap.Config.ARGB_8888
-            contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+            val decoded = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+                ?: return null
+            val orientation = contentResolver.openInputStream(uri)?.use {
+                ExifInterface(it).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION,
+                    ExifInterface.ORIENTATION_NORMAL
+                )
+            } ?: ExifInterface.ORIENTATION_NORMAL
+            val angle = when (orientation) {
+                ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                else -> 0f
+            }
+            if (angle == 0f) {
+                decoded
+            } else {
+                val matrix = Matrix().apply { postRotate(angle) }
+                Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+            }
         } catch (_: Exception) {
             null
         }

@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="@color/hs_background">
 
-    <!-- Üst Bar -->
     <LinearLayout
         android:id="@+id/resultTopBar"
         android:layout_width="0dp"
@@ -62,7 +61,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Tarama Özet Kartı -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -137,7 +135,6 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
-            <!-- Bulgu Kartı -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -228,7 +225,49 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Sabit Acil Durum Uyarısı -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDebugCompare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/hs_surface_variant"
+                app:cardCornerRadius="14dp"
+                app:strokeColor="@color/hs_primary"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Test Karşılaştırması (Geçici)"
+                        android:textColor="@color/hs_primary_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtCompareCropped"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/hs_text_primary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/txtCompareRaw"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/hs_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -266,7 +305,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Alt Kaydet Barı -->
     <LinearLayout
         android:id="@+id/resultBottomBar"
         android:layout_width="0dp"

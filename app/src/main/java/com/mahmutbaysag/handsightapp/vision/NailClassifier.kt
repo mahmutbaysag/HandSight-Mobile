@@ -9,6 +9,8 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 data class ClassificationPrediction(
     val labelId: String,
@@ -23,7 +25,7 @@ data class ClassificationResult(
 
 class NailClassifier(context: Context) {
 
-    private val inputSize = 160
+    private val inputSize: Int
     private val labels: List<String>
     private val interpreter: Interpreter
 
@@ -39,6 +41,7 @@ class NailClassifier(context: Context) {
             setNumThreads(4)
         }
         interpreter = Interpreter(modelBuffer, options)
+        inputSize = interpreter.getInputTensor(0).shape()[1]
     }
 
     private fun loadModelFile(context: Context, assetName: String): MappedByteBuffer {
@@ -53,8 +56,9 @@ class NailClassifier(context: Context) {
         }
     }
 
-    fun classify(bitmap: Bitmap): ClassificationResult {
-        val scaledBitmap = Bitmap.createScaledBitmap(bitmap, inputSize, inputSize, true)
+    fun classify(bitmap: Bitmap, centerCropRatio: Float = 1.0f): ClassificationResult {
+        val cropped = cropCenterSquare(bitmap, centerCropRatio)
+        val scaledBitmap = Bitmap.createScaledBitmap(cropped, inputSize, inputSize, true)
         val inputBuffer = bitmapToFloatBuffer(scaledBitmap)
         val outputArray = Array(1) { FloatArray(labels.size) }
 
@@ -72,6 +76,14 @@ class NailClassifier(context: Context) {
             top3 = predictions.take(3),
             inferenceTimeMs = elapsedMs
         )
+    }
+
+    private fun cropCenterSquare(bitmap: Bitmap, ratio: Float): Bitmap {
+        val minDim = min(bitmap.width, bitmap.height)
+        val cropSize = (minDim * ratio).roundToInt().coerceAtLeast(inputSize.coerceAtMost(minDim))
+        val left = ((bitmap.width - cropSize) / 2).coerceAtLeast(0)
+        val top = ((bitmap.height - cropSize) / 2).coerceAtLeast(0)
+        return Bitmap.createBitmap(bitmap, left, top, cropSize, cropSize)
     }
 
     private fun bitmapToFloatBuffer(bitmap: Bitmap): ByteBuffer {

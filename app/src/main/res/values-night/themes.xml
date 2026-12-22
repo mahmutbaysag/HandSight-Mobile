@@ -1,7 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.HandSightApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <style name="Base.Theme.HandSightApp" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/hs_primary</item>
+        <item name="colorOnPrimary">@color/hs_background</item>
+        <item name="colorPrimaryContainer">@color/hs_primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/hs_primary_dark</item>
+        <item name="android:colorBackground">@color/hs_background</item>
+        <item name="colorSurface">@color/hs_surface</item>
+        <item name="colorOnSurface">@color/hs_text_primary</item>
+        <item name="colorOutline">@color/hs_outline</item>
+        <item name="android:statusBarColor">@color/hs_background</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <style name="Theme.HandSightApp" parent="Base.Theme.HandSightApp" />
 </resources>

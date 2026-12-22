@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="hs_primary">#FF2DD4BF</color>
+    <color name="hs_primary_dark">#FF5EEAD4</color>
+    <color name="hs_primary_tint">#FF134E4A</color>
+
+    <color name="hs_background">#FF0B1120</color>
+    <color name="hs_surface">#FF111827</color>
+    <color name="hs_surface_variant">#FF1E293B</color>
+    <color name="hs_outline">#FF334155</color>
+
+    <color name="hs_text_primary">#FFF1F5F9</color>
+    <color name="hs_text_secondary">#FFCBD5E1</color>
+    <color name="hs_text_muted">#FF94A3B8</color>
+
+    <color name="hs_success">#FF34D399</color>
+    <color name="hs_success_bg">#FF064E3B</color>
+    <color name="hs_success_text">#FFA7F3D0</color>
+
+    <color name="hs_warning">#FFFBBF24</color>
+    <color name="hs_warning_bg">#FF451A03</color>
+    <color name="hs_warning_text">#FFFDE68A</color>
+
+    <color name="hs_error">#FFF87171</color>
+    <color name="hs_error_bg">#FF450A0A</color>
+    <color name="hs_error_text">#FFFECACA</color>
+
+    <color name="hs_camera_bg">#FF020617</color>
+    <color name="hs_camera_overlay">#99000000</color>
+</resources>

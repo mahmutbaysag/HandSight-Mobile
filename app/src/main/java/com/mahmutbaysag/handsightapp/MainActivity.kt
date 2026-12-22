@@ -19,6 +19,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.ScanRecord
 import com.mahmutbaysag.handsightapp.data.SessionManager
@@ -45,6 +46,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         session = SessionManager(this)
+        session.applyThemeMode()
         if (!session.isLoggedIn()) {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
@@ -81,6 +83,12 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<MaterialButton>(R.id.btnPickGallery).setOnClickListener {
             pickImageLauncher.launch(arrayOf("image/*"))
+        }
+
+        val switchDarkMode = findViewById<MaterialSwitch>(R.id.switchDarkMode)
+        switchDarkMode.isChecked = session.isDarkMode()
+        switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            session.setDarkMode(isChecked)
         }
 
         findViewById<MaterialButton>(R.id.btnLogout).setOnClickListener {

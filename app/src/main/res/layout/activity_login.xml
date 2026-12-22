@@ -4,7 +4,7 @@
     android:id="@+id/loginRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hs_background"
+    android:background="?attr/hsBackground"
     android:fillViewport="true">
 
     <LinearLayout
@@ -14,26 +14,18 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <FrameLayout
-            android:layout_width="76dp"
-            android:layout_height="76dp"
-            android:background="@drawable/bg_pill_primary">
-
-            <ImageView
-                android:layout_width="38dp"
-                android:layout_height="38dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_shield"
-                app:tint="@color/hs_primary" />
-        </FrameLayout>
+        <ImageView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_handsight_logo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:text="@string/app_name"
-            android:textColor="@color/hs_primary_dark"
+            android:textColor="?attr/hsPrimaryDark"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -42,17 +34,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Tırnak Görsel Ön Tarama"
-            android:textColor="@color/hs_text_secondary"
+            android:textColor="?attr/hsTextSecondary"
             android:textSize="14sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@color/hs_surface"
+            app:cardBackgroundColor="?attr/hsSurface"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
-            app:strokeColor="@color/hs_outline"
+            app:strokeColor="?attr/hsOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -65,7 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Giriş Yap"
-                    android:textColor="@color/hs_text_primary"
+                    android:textColor="?attr/hsTextPrimary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -107,7 +99,7 @@
                     android:textAllCaps="false"
                     android:textSize="15sp"
                     android:textStyle="bold"
-                    app:backgroundTint="@color/hs_primary"
+                    app:backgroundTint="?attr/hsPrimary"
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -118,7 +110,7 @@
                     android:layout_marginTop="8dp"
                     android:text="Hesabın yok mu? Kayıt Ol"
                     android:textAllCaps="false"
-                    android:textColor="@color/hs_primary_dark" />
+                    android:textColor="?attr/hsPrimaryDark" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -128,7 +120,7 @@
             android:layout_marginTop="20dp"
             android:gravity="center"
             android:text="@string/disclaimer_non_diagnostic"
-            android:textColor="@color/hs_text_muted"
+            android:textColor="?attr/hsTextMuted"
             android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="hsPrimary" format="color" />
+    <attr name="hsPrimaryDark" format="color" />
+    <attr name="hsPrimaryTint" format="color" />
+    <attr name="hsBackground" format="color" />
+    <attr name="hsSurface" format="color" />
+    <attr name="hsSurfaceVariant" format="color" />
+    <attr name="hsOutline" format="color" />
+    <attr name="hsTextPrimary" format="color" />
+    <attr name="hsTextSecondary" format="color" />
+    <attr name="hsTextMuted" format="color" />
+    <attr name="hsSuccessBg" format="color" />
+    <attr name="hsSuccessText" format="color" />
+    <attr name="hsWarningBg" format="color" />
+    <attr name="hsWarningText" format="color" />
+    <attr name="hsError" format="color" />
+    <attr name="hsErrorBg" format="color" />
+    <attr name="hsErrorText" format="color" />
+</resources>

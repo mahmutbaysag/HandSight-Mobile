@@ -1,16 +1,63 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.HandSightApp" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/hs_primary</item>
+    <style name="Theme.HandSight.OceanIce" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/t3_primary</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/hs_primary_tint</item>
-        <item name="colorOnPrimaryContainer">@color/hs_primary_dark</item>
-        <item name="android:colorBackground">@color/hs_background</item>
-        <item name="colorSurface">@color/hs_surface</item>
-        <item name="colorOnSurface">@color/hs_text_primary</item>
-        <item name="colorOutline">@color/hs_outline</item>
-        <item name="android:statusBarColor">@color/hs_background</item>
+        <item name="colorPrimaryContainer">@color/t3_primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/t3_primary_dark</item>
+        <item name="android:colorBackground">@color/t3_bg</item>
+        <item name="colorSurface">@color/t3_surface</item>
+        <item name="colorOnSurface">@color/t3_text_pri</item>
+        <item name="colorOutline">@color/t3_outline</item>
+        <item name="android:statusBarColor">@color/t3_bg</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="hsPrimary">@color/t3_primary</item>
+        <item name="hsPrimaryDark">@color/t3_primary_dark</item>
+        <item name="hsPrimaryTint">@color/t3_primary_tint</item>
+        <item name="hsBackground">@color/t3_bg</item>
+        <item name="hsSurface">@color/t3_surface</item>
+        <item name="hsSurfaceVariant">@color/t3_surface_var</item>
+        <item name="hsOutline">@color/t3_outline</item>
+        <item name="hsTextPrimary">@color/t3_text_pri</item>
+        <item name="hsTextSecondary">@color/t3_text_sec</item>
+        <item name="hsTextMuted">@color/t3_text_mut</item>
+        <item name="hsSuccessBg">@color/hs_success_bg</item>
+        <item name="hsSuccessText">@color/hs_success_text</item>
+        <item name="hsWarningBg">@color/hs_warning_bg</item>
+        <item name="hsWarningText">@color/hs_warning_text</item>
+        <item name="hsError">@color/hs_error</item>
+        <item name="hsErrorBg">@color/hs_error_bg</item>
+        <item name="hsErrorText">@color/hs_error_text</item>
     </style>
 
-    <style name="Theme.HandSightApp" parent="Base.Theme.HandSightApp" />
+    <style name="Theme.HandSight.CharcoalIndigo" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/d3_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/d3_primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/d3_primary_dark</item>
+        <item name="android:colorBackground">@color/d3_bg</item>
+        <item name="colorSurface">@color/d3_surface</item>
+        <item name="colorOnSurface">@color/d3_text_pri</item>
+        <item name="colorOutline">@color/d3_outline</item>
+        <item name="android:statusBarColor">@color/d3_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="hsPrimary">@color/d3_primary</item>
+        <item name="hsPrimaryDark">@color/d3_primary_dark</item>
+        <item name="hsPrimaryTint">@color/d3_primary_tint</item>
+        <item name="hsBackground">@color/d3_bg</item>
+        <item name="hsSurface">@color/d3_surface</item>
+        <item name="hsSurfaceVariant">@color/d3_surface_var</item>
+        <item name="hsOutline">@color/d3_outline</item>
+        <item name="hsTextPrimary">@color/d3_text_pri</item>
+        <item name="hsTextSecondary">@color/d3_text_sec</item>
+        <item name="hsTextMuted">@color/d3_text_mut</item>
+        <item name="hsSuccessBg">@color/hs_dark_success_bg</item>
+        <item name="hsSuccessText">@color/hs_dark_success_text</item>
+        <item name="hsWarningBg">@color/hs_dark_warning_bg</item>
+        <item name="hsWarningText">@color/hs_dark_warning_text</item>
+        <item name="hsError">@color/hs_dark_error</item>
+        <item name="hsErrorBg">@color/hs_dark_error_bg</item>
+        <item name="hsErrorText">@color/hs_dark_error_text</item>
+    </style>
+
+    <style name="Theme.HandSightApp" parent="Theme.HandSight.OceanIce" />
 </resources>

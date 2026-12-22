@@ -12,15 +12,16 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.SessionManager
+import com.mahmutbaysag.handsightapp.data.ThemeHelper
 import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
 
         val session = SessionManager(this)
-        session.applyThemeMode()
         if (session.isLoggedIn()) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()

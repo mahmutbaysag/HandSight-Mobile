@@ -21,6 +21,7 @@ import com.google.android.material.button.MaterialButton
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.ScanRecord
 import com.mahmutbaysag.handsightapp.data.SessionManager
+import com.mahmutbaysag.handsightapp.data.ThemeHelper
 import com.mahmutbaysag.handsightapp.vision.FindingsRepository
 import com.mahmutbaysag.handsightapp.vision.NailClassifier
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +45,7 @@ class ScanResultActivity : AppCompatActivity() {
     private var currentDate: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_scan_result)
@@ -216,10 +218,10 @@ class ScanResultActivity : AppCompatActivity() {
         if (findingId == "SAGLIKLI" || findingId == "BELIRSIZ") {
             overall.text = if (findingId == "SAGLIKLI") getString(R.string.status_no_findings) else "DÜŞÜK GÜVEN"
             overall.setBackgroundResource(R.drawable.bg_pill_success)
-            overall.setTextColor(getColor(R.color.hs_success_text))
+            overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsSuccessText))
             badge.text = if (findingId == "SAGLIKLI") "BULGU YOK" else "BELİRSİZ"
             badge.setBackgroundResource(R.drawable.bg_pill_success)
-            badge.setTextColor(getColor(R.color.hs_success_text))
+            badge.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsSuccessText))
             return
         }
         val label = when (severity) {
@@ -230,9 +232,9 @@ class ScanResultActivity : AppCompatActivity() {
         overall.text = label
         badge.text = label
         overall.setBackgroundResource(R.drawable.bg_pill_warning)
-        overall.setTextColor(getColor(R.color.hs_warning_text))
+        overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsWarningText))
         badge.setBackgroundResource(R.drawable.bg_pill_warning)
-        badge.setTextColor(getColor(R.color.hs_warning_text))
+        badge.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsWarningText))
     }
 
     private fun loadBitmap(uri: Uri): Bitmap? {

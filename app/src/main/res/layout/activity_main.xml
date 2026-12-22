@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hs_background"
+    android:background="?attr/hsBackground"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -26,7 +26,7 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
             android:text="@string/app_name"
-            android:textColor="@color/hs_primary_dark"
+            android:textColor="?attr/hsPrimaryDark"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -37,11 +37,11 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:text="@string/profile_chip_sample"
-            android:textColor="@color/hs_text_primary"
+            android:textColor="?attr/hsTextPrimary"
             android:textSize="12sp"
-            app:chipBackgroundColor="@color/hs_surface"
+            app:chipBackgroundColor="?attr/hsSurface"
             app:chipCornerRadius="999dp"
-            app:chipStrokeColor="@color/hs_outline"
+            app:chipStrokeColor="?attr/hsOutline"
             app:chipStrokeWidth="1dp" />
 
         <LinearLayout
@@ -59,13 +59,13 @@
                 android:layout_marginEnd="4dp"
                 android:contentDescription="@string/privacy_badge"
                 android:src="@drawable/ic_shield"
-                app:tint="@color/hs_primary_dark" />
+                app:tint="?attr/hsPrimaryDark" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/privacy_badge"
-                android:textColor="@color/hs_primary_dark"
+                android:textColor="?attr/hsPrimaryDark"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -90,10 +90,10 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/hs_surface"
+                app:cardBackgroundColor="?attr/hsSurface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:strokeColor="@color/hs_outline"
+                app:strokeColor="?attr/hsOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -115,14 +115,14 @@
                             android:layout_gravity="center"
                             android:contentDescription="@string/hero_title"
                             android:src="@drawable/ic_camera"
-                            app:tint="@color/hs_primary" />
+                            app:tint="?attr/hsPrimary" />
                     </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/hero_title"
-                        android:textColor="@color/hs_text_primary"
+                        android:textColor="?attr/hsTextPrimary"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -132,7 +132,7 @@
                         android:layout_marginTop="6dp"
                         android:gravity="center"
                         android:text="@string/hero_subtitle"
-                        android:textColor="@color/hs_text_secondary"
+                        android:textColor="?attr/hsTextSecondary"
                         android:textSize="14sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -144,7 +144,7 @@
                         android:textAllCaps="false"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/hs_primary"
+                        app:backgroundTint="?attr/hsPrimary"
                         app:cornerRadius="12dp"
                         app:icon="@drawable/ic_camera"
                         app:iconGravity="textStart" />
@@ -157,13 +157,13 @@
                         android:layout_marginTop="10dp"
                         android:text="@string/btn_pick_gallery"
                         android:textAllCaps="false"
-                        android:textColor="@color/hs_primary_dark"
+                        android:textColor="?attr/hsPrimaryDark"
                         android:textSize="14sp"
                         app:cornerRadius="12dp"
                         app:icon="@drawable/ic_gallery"
                         app:iconGravity="textStart"
-                        app:iconTint="@color/hs_primary_dark"
-                        app:strokeColor="@color/hs_outline" />
+                        app:iconTint="?attr/hsPrimaryDark"
+                        app:strokeColor="?attr/hsOutline" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -173,7 +173,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="10dp"
                 android:text="@string/recent_scans_title"
-                android:textColor="@color/hs_text_primary"
+                android:textColor="?attr/hsTextPrimary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -206,7 +206,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/nav_history"
-                android:textColor="@color/hs_text_primary"
+                android:textColor="?attr/hsTextPrimary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -216,7 +216,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="14dp"
                 android:text="@string/history_subtitle"
-                android:textColor="@color/hs_text_secondary"
+                android:textColor="?attr/hsTextSecondary"
                 android:textSize="13sp" />
 
             <LinearLayout
@@ -243,7 +243,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
-            android:textColor="@color/hs_text_primary"
+            android:textColor="?attr/hsTextPrimary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -251,9 +251,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/hs_surface"
+            app:cardBackgroundColor="?attr/hsSurface"
             app:cardCornerRadius="14dp"
-            app:strokeColor="@color/hs_outline"
+            app:strokeColor="?attr/hsOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -266,7 +266,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/privacy_badge"
-                    android:textColor="@color/hs_text_primary"
+                    android:textColor="?attr/hsTextPrimary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -275,7 +275,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="@string/settings_privacy_desc"
-                    android:textColor="@color/hs_text_secondary"
+                    android:textColor="?attr/hsTextSecondary"
                     android:textSize="13sp" />
 
                 <TextView
@@ -283,7 +283,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Aktif Model: nail_disease.tflite (MobileNetV2, 13 Sınıf)"
-                    android:textColor="@color/hs_primary_dark"
+                    android:textColor="?attr/hsPrimaryDark"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -293,47 +293,85 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/hs_surface"
+            app:cardBackgroundColor="?attr/hsSurface"
             app:cardCornerRadius="14dp"
-            app:strokeColor="@color/hs_outline"
+            app:strokeColor="?attr/hsOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Koyu Mod"
-                        android:textColor="@color/hs_text_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Karanlık ortamlar için koyu arayüz teması"
-                        android:textColor="@color/hs_text_secondary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switchDarkMode"
+                <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Görünüm Teması"
+                    android:textColor="?attr/hsTextPrimary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Açık: Okyanus Mavisi • Koyu: İndigo"
+                    android:textColor="?attr/hsTextSecondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggleThemeMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeSystem"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Sistem"
+                        android:textAllCaps="false"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeLight"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Açık"
+                        android:textAllCaps="false"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeDark"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Koyu"
+                        android:textAllCaps="false"
+                        android:textSize="13sp" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEditProfile"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="Profil Bilgilerini Düzenle"
+            android:textAllCaps="false"
+            android:textColor="?attr/hsPrimaryDark"
+            app:cornerRadius="12dp"
+            app:strokeColor="?attr/hsOutline" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
@@ -343,21 +381,21 @@
             android:layout_marginTop="18dp"
             android:text="Çıkış Yap"
             android:textAllCaps="false"
-            android:textColor="@color/hs_error"
+            android:textColor="?attr/hsError"
             app:cornerRadius="12dp"
-            app:strokeColor="@color/hs_error" />
+            app:strokeColor="?attr/hsError" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/disclaimerBanner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/hs_surface_variant"
+        android:background="?attr/hsSurfaceVariant"
         android:gravity="center"
         android:paddingHorizontal="12dp"
         android:paddingVertical="8dp"
         android:text="@string/disclaimer_non_diagnostic"
-        android:textColor="@color/hs_text_secondary"
+        android:textColor="?attr/hsTextSecondary"
         android:textSize="11sp"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintEnd_toEndOf="parent"
@@ -367,10 +405,10 @@
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/hs_surface"
+        android:background="?attr/hsSurface"
         app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
-        app:itemIconTint="@color/hs_primary_dark"
-        app:itemTextColor="@color/hs_text_primary"
+        app:itemIconTint="?attr/hsPrimaryDark"
+        app:itemTextColor="?attr/hsTextPrimary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

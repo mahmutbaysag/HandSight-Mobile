@@ -12,12 +12,14 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.SessionManager
+import com.mahmutbaysag.handsightapp.data.ThemeHelper
 import com.mahmutbaysag.handsightapp.data.User
 import kotlinx.coroutines.launch
 
 class RegisterActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_register)

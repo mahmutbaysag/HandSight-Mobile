@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="t3_primary">#FF0284C7</color>
+    <color name="t3_primary_dark">#FF0369A1</color>
+    <color name="t3_primary_tint">#FFE0F2FE</color>
+    <color name="t3_bg">#FFF4F8FC</color>
+    <color name="t3_surface">#FFFFFFFF</color>
+    <color name="t3_surface_var">#FFE0F2FE</color>
+    <color name="t3_outline">#FFBAE6FD</color>
+    <color name="t3_text_pri">#FF0F172A</color>
+    <color name="t3_text_sec">#FF334155</color>
+    <color name="t3_text_mut">#FF64748B</color>
+
+    <color name="d3_primary">#FF6366F1</color>
+    <color name="d3_primary_dark">#FF818CF8</color>
+    <color name="d3_primary_tint">#FF312E81</color>
+    <color name="d3_bg">#FF111318</color>
+    <color name="d3_surface">#FF1C2029</color>
+    <color name="d3_surface_var">#FF252A36</color>
+    <color name="d3_outline">#FF2D3342</color>
+    <color name="d3_text_pri">#FFF8FAFC</color>
+    <color name="d3_text_sec">#FFCBD5E1</color>
+    <color name="d3_text_mut">#FF94A3B8</color>
+
+    <color name="hs_dark_success_bg">#FF064E3B</color>
+    <color name="hs_dark_success_text">#FFA7F3D0</color>
+    <color name="hs_dark_warning_bg">#FF451A03</color>
+    <color name="hs_dark_warning_text">#FFFDE68A</color>
+    <color name="hs_dark_error">#FFF87171</color>
+    <color name="hs_dark_error_bg">#FF450A0A</color>
+    <color name="hs_dark_error_text">#FFFECACA</color>
+</resources>

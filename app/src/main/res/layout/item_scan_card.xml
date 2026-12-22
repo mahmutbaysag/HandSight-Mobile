@@ -4,10 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    app:cardBackgroundColor="@color/hs_surface"
+    app:cardBackgroundColor="?attr/hsSurface"
     app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/hs_outline"
+    app:strokeColor="?attr/hsOutline"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -37,7 +37,7 @@
                 android:id="@+id/txtItemTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/hs_text_primary"
+                android:textColor="?attr/hsTextPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/hs_text_secondary"
+                android:textColor="?attr/hsTextSecondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -57,7 +57,7 @@
             android:background="@drawable/bg_pill_success"
             android:paddingHorizontal="10dp"
             android:paddingVertical="5dp"
-            android:textColor="@color/hs_success_text"
+            android:textColor="?attr/hsSuccessText"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>

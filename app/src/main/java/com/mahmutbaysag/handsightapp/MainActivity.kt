@@ -18,11 +18,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.chip.Chip
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.ScanRecord
 import com.mahmutbaysag.handsightapp.data.SessionManager
+import com.mahmutbaysag.handsightapp.data.ThemeHelper
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -44,9 +45,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeHelper.applyTheme(this)
         super.onCreate(savedInstanceState)
         session = SessionManager(this)
-        session.applyThemeMode()
         if (!session.isLoggedIn()) {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
@@ -61,7 +62,11 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        findViewById<Chip>(R.id.chipProfile).text = session.getDisplayLabel()
+        val chipProfile = findViewById<Chip>(R.id.chipProfile)
+        chipProfile.text = session.getDisplayLabel()
+        chipProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
         recentContainer = findViewById(R.id.recentScansContainer)
         historyContainer = findViewById(R.id.historyScansContainer)
 
@@ -85,10 +90,28 @@ class MainActivity : AppCompatActivity() {
             pickImageLauncher.launch(arrayOf("image/*"))
         }
 
-        val switchDarkMode = findViewById<MaterialSwitch>(R.id.switchDarkMode)
-        switchDarkMode.isChecked = session.isDarkMode()
-        switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
-            session.setDarkMode(isChecked)
+        val toggleTheme = findViewById<MaterialButtonToggleGroup>(R.id.toggleThemeMode)
+        val initialBtnId = when (session.getThemeMode()) {
+            ThemeHelper.MODE_LIGHT -> R.id.btnModeLight
+            ThemeHelper.MODE_DARK -> R.id.btnModeDark
+            else -> R.id.btnModeSystem
+        }
+        toggleTheme.check(initialBtnId)
+        toggleTheme.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            val newMode = when (checkedId) {
+                R.id.btnModeLight -> ThemeHelper.MODE_LIGHT
+                R.id.btnModeDark -> ThemeHelper.MODE_DARK
+                else -> ThemeHelper.MODE_SYSTEM
+            }
+            if (session.getThemeMode() != newMode) {
+                session.setThemeMode(newMode)
+                recreate()
+            }
+        }
+
+        findViewById<MaterialButton>(R.id.btnEditProfile).setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
 
         findViewById<MaterialButton>(R.id.btnLogout).setOnClickListener {
@@ -103,6 +126,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (session.isLoggedIn()) {
+            findViewById<Chip>(R.id.chipProfile).text = session.getDisplayLabel()
             loadScansFromRoom()
         }
     }
@@ -123,7 +147,7 @@ class MainActivity : AppCompatActivity() {
         if (scans.isEmpty()) {
             val emptyTv = TextView(this).apply {
                 text = "Henüz kayıtlı tarama yok. İlk tırnak taramanızı başlatabilirsiniz."
-                setTextColor(getColor(R.color.hs_text_muted))
+                setTextColor(ThemeHelper.resolveColor(this@MainActivity, R.attr.hsTextMuted))
                 textSize = 13f
                 setPadding(4, 8, 4, 8)
             }
@@ -147,7 +171,7 @@ class MainActivity : AppCompatActivity() {
             if (scan.bulguId == "SAGLIKLI") {
                 txtBadge.text = getString(R.string.status_no_findings)
                 txtBadge.setBackgroundResource(R.drawable.bg_pill_success)
-                txtBadge.setTextColor(getColor(R.color.hs_success_text))
+                txtBadge.setTextColor(ThemeHelper.resolveColor(this@MainActivity, R.attr.hsSuccessText))
             } else {
                 txtBadge.text = when (scan.onem) {
                     "YUKSEK" -> "Yüksek Önem"
@@ -155,7 +179,7 @@ class MainActivity : AppCompatActivity() {
                     else -> "Düşük Önem"
                 }
                 txtBadge.setBackgroundResource(R.drawable.bg_pill_warning)
-                txtBadge.setTextColor(getColor(R.color.hs_warning_text))
+                txtBadge.setTextColor(ThemeHelper.resolveColor(this@MainActivity, R.attr.hsWarningText))
             }
 
             if (scan.goruntuYolu.isNotEmpty()) {

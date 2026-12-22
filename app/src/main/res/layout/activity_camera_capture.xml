@@ -66,7 +66,7 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="8dp"
         android:text="@string/capture_guide_text"
-        android:textColor="@color/hs_primary_dark"
+        android:textColor="?attr/hsPrimaryDark"
         android:textSize="13sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/guideFrame"
@@ -101,7 +101,7 @@
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
             android:text="@string/quality_light_ok"
-            android:textColor="@color/hs_success_text"
+            android:textColor="?attr/hsSuccessText"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -112,7 +112,7 @@
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
             android:text="@string/quality_focus_ok"
-            android:textColor="@color/hs_success_text"
+            android:textColor="?attr/hsSuccessText"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -121,7 +121,7 @@
         android:id="@+id/captureBottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/hs_surface"
+        android:background="?attr/hsSurface"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingHorizontal="24dp"
@@ -137,7 +137,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/btn_pick_gallery"
             android:src="@drawable/ic_gallery"
-            app:tint="@color/hs_text_primary" />
+            app:tint="?attr/hsTextPrimary" />
 
         <Space
             android:layout_width="0dp"
@@ -166,7 +166,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="İpuçları"
             android:src="@drawable/ic_help"
-            app:tint="@color/hs_text_primary" />
+            app:tint="?attr/hsTextPrimary" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

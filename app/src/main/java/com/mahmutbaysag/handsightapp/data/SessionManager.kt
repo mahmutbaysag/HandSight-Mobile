@@ -1,7 +1,6 @@
 package com.mahmutbaysag.handsightapp.data
 
 import android.content.Context
-import androidx.appcompat.app.AppCompatDelegate
 
 class SessionManager(context: Context) {
 
@@ -32,19 +31,9 @@ class SessionManager(context: Context) {
         prefs.edit().clear().apply()
     }
 
-    fun isDarkMode(): Boolean = settingsPrefs.getBoolean("dark_mode", false)
+    fun getThemeMode(): String = settingsPrefs.getString("theme_mode", ThemeHelper.MODE_SYSTEM) ?: ThemeHelper.MODE_SYSTEM
 
-    fun setDarkMode(enabled: Boolean) {
-        settingsPrefs.edit().putBoolean("dark_mode", enabled).apply()
-        applyThemeMode()
-    }
-
-    fun applyThemeMode() {
-        val mode = if (isDarkMode()) {
-            AppCompatDelegate.MODE_NIGHT_YES
-        } else {
-            AppCompatDelegate.MODE_NIGHT_NO
-        }
-        AppCompatDelegate.setDefaultNightMode(mode)
+    fun setThemeMode(mode: String) {
+        settingsPrefs.edit().putString("theme_mode", mode).apply()
     }
 }

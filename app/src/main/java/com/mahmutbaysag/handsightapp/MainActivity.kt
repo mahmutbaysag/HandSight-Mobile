@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -210,7 +210,7 @@ class MainActivity : AppCompatActivity() {
                                     File(scan.goruntuYolu).delete()
                                 }
                                 scanDao.taramaSil(scan)
-                                Toast.makeText(this@MainActivity, "Tarama silindi.", Toast.LENGTH_SHORT).show()
+                                mesaj("Tarama silindi.")
                                 loadScansFromRoom()
                             }
                         }

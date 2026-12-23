@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -115,14 +115,14 @@ class ScanResultActivity : AppCompatActivity() {
             }
         } else if (imageUriStr != null) {
             val uri = Uri.parse(imageUriStr)
-            currentDate = SimpleDateFormat("dd MMMM yyyy, HH:mm", Locale("tr", "TR")).format(Date())
+            currentDate = SimpleDateFormat("dd MMMM yyyy, HH:mm", Locale.forLanguageTag("tr-TR")).format(Date())
             txtDate.text = currentDate
             btnSaveHistory.isEnabled = false
 
             lifecycleScope.launch {
                 val bitmap = withContext(Dispatchers.IO) { loadBitmap(uri) }
                 if (bitmap == null) {
-                    Toast.makeText(this@ScanResultActivity, "Görüntü yüklenemedi.", Toast.LENGTH_SHORT).show()
+                    mesaj("Görüntü yüklenemedi.")
                     finish()
                     return@launch
                 }
@@ -142,7 +142,6 @@ class ScanResultActivity : AppCompatActivity() {
                 val finding = repo.getFinding(top.labelId)
                 val isLowConfidence = top.confidence < 0.50f && top.labelId != "SAGLIKLI"
 
-                findViewById<View>(R.id.cardDebugCompare).visibility = View.GONE
 
                 if (isLowConfidence) {
                     currentFindingId = "BELIRSIZ"
@@ -190,7 +189,7 @@ class ScanResultActivity : AppCompatActivity() {
         btnSaveHistory.setOnClickListener {
             val userId = SessionManager(this).getUserId()
             if (userId == -1) {
-                Toast.makeText(this, "Oturum bulunamadı.", Toast.LENGTH_SHORT).show()
+                mesaj("Oturum bulunamadı.")
                 return@setOnClickListener
             }
 
@@ -208,7 +207,7 @@ class ScanResultActivity : AppCompatActivity() {
                     goruntuYolu = savedPath
                 )
                 HandSightDatabase.getInstance(this@ScanResultActivity).scanDao().taramaEkle(record)
-                Toast.makeText(this@ScanResultActivity, "Tarama geçmişe kaydedildi.", Toast.LENGTH_SHORT).show()
+                mesaj("Tarama geçmişe kaydedildi.")
                 finish()
             }
         }

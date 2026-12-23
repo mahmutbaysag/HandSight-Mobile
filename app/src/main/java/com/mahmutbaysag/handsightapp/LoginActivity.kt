@@ -3,7 +3,7 @@ package com.mahmutbaysag.handsightapp
 import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -48,7 +48,7 @@ class LoginActivity : AppCompatActivity() {
             val password = editPassword.text.toString().trim()
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Lütfen e-posta ve şifre giriniz.", Toast.LENGTH_SHORT).show()
+                mesaj("Lütfen e-posta ve şifre giriniz.")
                 return@setOnClickListener
             }
 
@@ -59,7 +59,7 @@ class LoginActivity : AppCompatActivity() {
                     startActivity(Intent(this@LoginActivity, MainActivity::class.java))
                     finish()
                 } else {
-                    Toast.makeText(this@LoginActivity, "E-posta veya şifre hatalı.", Toast.LENGTH_SHORT).show()
+                    mesaj("E-posta veya şifre hatalı.")
                 }
             }
         }

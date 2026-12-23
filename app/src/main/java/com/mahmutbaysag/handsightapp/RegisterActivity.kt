@@ -3,7 +3,7 @@ package com.mahmutbaysag.handsightapp
 import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -46,18 +46,14 @@ class RegisterActivity : AppCompatActivity() {
             val password = editPassword.text.toString().trim()
 
             if (name.isEmpty() || age == null || age <= 0 || email.isEmpty() || password.length < 4) {
-                Toast.makeText(
-                    this,
-                    "Lütfen tüm alanları doğru giriniz (şifre en az 4 karakter).",
-                    Toast.LENGTH_SHORT
-                ).show()
+                mesaj("Lütfen tüm alanları doğru giriniz (şifre en az 4 karakter).")
                 return@setOnClickListener
             }
 
             lifecycleScope.launch {
                 val existing = userDao.emailKontrol(email)
                 if (existing != null) {
-                    Toast.makeText(this@RegisterActivity, "Bu e-posta zaten kayıtlı.", Toast.LENGTH_SHORT).show()
+                    mesaj("Bu e-posta zaten kayıtlı.")
                     return@launch
                 }
 
@@ -65,7 +61,7 @@ class RegisterActivity : AppCompatActivity() {
                     User(adSoyad = name, email = email, sifre = password, yas = age)
                 ).toInt()
                 session.saveUser(newId, name, age, email)
-                Toast.makeText(this@RegisterActivity, "Kayıt tamamlandı.", Toast.LENGTH_SHORT).show()
+                mesaj("Kayıt tamamlandı.")
 
                 val intent = Intent(this@RegisterActivity, MainActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

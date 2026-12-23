@@ -3,7 +3,7 @@ package com.mahmutbaysag.handsightapp
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.ImageButton
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -47,7 +47,7 @@ class ProfileActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val user = userDao.kullaniciGetir(session.getUserId())
             if (user == null) {
-                Toast.makeText(this@ProfileActivity, "Kullanıcı bilgisi bulunamadı.", Toast.LENGTH_SHORT).show()
+                mesaj("Kullanıcı bilgisi bulunamadı.")
                 finish()
                 return@launch
             }
@@ -65,18 +65,18 @@ class ProfileActivity : AppCompatActivity() {
             val newPassword = editPassword.text.toString().trim()
 
             if (adSoyad.isEmpty() || yas == null || yas <= 0 || email.isEmpty()) {
-                Toast.makeText(this, "Lütfen ad, yaş ve e-posta alanlarını doğru doldurun.", Toast.LENGTH_SHORT).show()
+                mesaj("Lütfen ad, yaş ve e-posta alanlarını doğru doldurun.")
                 return@setOnClickListener
             }
 
             if (newPassword.isNotEmpty() && newPassword.length < 4) {
-                Toast.makeText(this, "Yeni şifre en az 4 karakter olmalıdır.", Toast.LENGTH_SHORT).show()
+                mesaj("Yeni şifre en az 4 karakter olmalıdır.")
                 return@setOnClickListener
             }
 
             lifecycleScope.launch {
                 if (email != user.email && userDao.emailKontrol(email) != null) {
-                    Toast.makeText(this@ProfileActivity, "Bu e-posta başka bir hesapta kullanılıyor.", Toast.LENGTH_SHORT).show()
+                    mesaj("Bu e-posta başka bir hesapta kullanılıyor.")
                     return@launch
                 }
 
@@ -88,7 +88,7 @@ class ProfileActivity : AppCompatActivity() {
                 )
                 userDao.kullaniciGuncelle(updated)
                 session.saveUser(updated.id, updated.adSoyad, updated.yas, updated.email)
-                Toast.makeText(this@ProfileActivity, "Profil bilgileri güncellendi.", Toast.LENGTH_SHORT).show()
+                mesaj("Profil bilgileri güncellendi.")
                 finish()
             }
         }

@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageButton
-import android.widget.Toast
+import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -36,7 +36,7 @@ class CameraCaptureActivity : AppCompatActivity() {
         if (granted) {
             startCamera()
         } else {
-            Toast.makeText(this, "Kamera izni verilmedi. Galeriden görsel seçebilirsiniz.", Toast.LENGTH_LONG).show()
+            mesaj("Kamera izni verilmedi. Galeriden görsel seçebilirsiniz.", uzun = true)
         }
     }
 
@@ -68,12 +68,12 @@ class CameraCaptureActivity : AppCompatActivity() {
         findViewById<ImageButton>(R.id.btnFlash).setOnClickListener {
             val cam = camera
             if (cam == null || !cam.cameraInfo.hasFlashUnit()) {
-                Toast.makeText(this, "Bu cihazda flaş kullanılamıyor.", Toast.LENGTH_SHORT).show()
+                mesaj("Bu cihazda flaş kullanılamıyor.")
                 return@setOnClickListener
             }
             flashEnabled = !flashEnabled
             cam.cameraControl.enableTorch(flashEnabled)
-            Toast.makeText(this, if (flashEnabled) "Flaş açıldı" else "Flaş kapatıldı", Toast.LENGTH_SHORT).show()
+            mesaj(if (flashEnabled) "Flaş açıldı" else "Flaş kapatıldı")
         }
 
         findViewById<ImageButton>(R.id.btnCaptureGallery).setOnClickListener {
@@ -85,7 +85,7 @@ class CameraCaptureActivity : AppCompatActivity() {
         }
 
         findViewById<ImageButton>(R.id.btnCaptureTips).setOnClickListener {
-            Toast.makeText(this, getString(R.string.capture_tips_msg), Toast.LENGTH_LONG).show()
+            mesaj(getString(R.string.capture_tips_msg), uzun = true)
         }
 
         checkAndStartCamera()
@@ -94,7 +94,7 @@ class CameraCaptureActivity : AppCompatActivity() {
     private fun checkAndStartCamera() {
         val hasCamera = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
         if (!hasCamera) {
-            Toast.makeText(this, "Cihazda kamera bulunamadı.", Toast.LENGTH_SHORT).show()
+            mesaj("Cihazda kamera bulunamadı.")
             return
         }
         val granted = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
@@ -126,7 +126,7 @@ class CameraCaptureActivity : AppCompatActivity() {
                     imageCapture
                 )
             } catch (_: Exception) {
-                Toast.makeText(this, "Kamera başlatılamadı.", Toast.LENGTH_SHORT).show()
+                mesaj("Kamera başlatılamadı.")
             }
         }, ContextCompat.getMainExecutor(this))
     }
@@ -134,7 +134,7 @@ class CameraCaptureActivity : AppCompatActivity() {
     private fun takePhoto() {
         val capture = imageCapture
         if (capture == null) {
-            Toast.makeText(this, "Kamera hazır değil, galeriden seçebilirsiniz.", Toast.LENGTH_SHORT).show()
+            mesaj("Kamera hazır değil, galeriden seçebilirsiniz.")
             return
         }
 
@@ -150,11 +150,7 @@ class CameraCaptureActivity : AppCompatActivity() {
                 }
 
                 override fun onError(exception: ImageCaptureException) {
-                    Toast.makeText(
-                        this@CameraCaptureActivity,
-                        "Fotoğraf çekilemedi: ${exception.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    mesaj("Fotoğraf çekilemedi: ${exception.message}")
                 }
             }
         )

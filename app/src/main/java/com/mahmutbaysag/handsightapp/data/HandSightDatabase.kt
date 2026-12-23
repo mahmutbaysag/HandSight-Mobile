@@ -16,19 +16,17 @@ abstract class HandSightDatabase : RoomDatabase() {
     abstract fun scanDao(): ScanDao
 
     companion object {
-        @Volatile
-        private var INSTANCE: HandSightDatabase? = null
+        private var instance: HandSightDatabase? = null
 
         fun getInstance(context: Context): HandSightDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
+            if (instance == null) {
+                instance = Room.databaseBuilder(
                     context.applicationContext,
                     HandSightDatabase::class.java,
                     "HandSightDB"
                 ).build()
-                INSTANCE = instance
-                instance
             }
+            return instance!!
         }
     }
 }

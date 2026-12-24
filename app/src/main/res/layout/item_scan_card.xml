@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scanCardRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     app:cardBackgroundColor="?attr/hsSurface"
-    app:cardCornerRadius="14dp"
+    app:cardCornerRadius="20dp"
     app:cardElevation="0dp"
     app:strokeColor="?attr/hsOutline"
     app:strokeWidth="1dp">
@@ -15,17 +16,25 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="14dp">
+        android:padding="12dp">
 
-        <ImageView
-            android:id="@+id/imgItemThumb"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_pill_primary"
-            android:contentDescription="@string/result_title"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_gallery" />
+            app:cardBackgroundColor="?attr/hsSurfaceVariant"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/imgItemThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/result_title"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_gallery" />
+        </com.google.android.material.card.MaterialCardView>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,6 +46,8 @@
                 android:id="@+id/txtItemTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="?attr/hsTextPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -48,17 +59,41 @@
                 android:layout_marginTop="2dp"
                 android:textColor="?attr/hsTextSecondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtItemNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/hsTextMuted"
+                android:textSize="11sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/txtItemBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:background="@drawable/bg_pill_success"
             android:paddingHorizontal="10dp"
             android:paddingVertical="5dp"
             android:textColor="?attr/hsSuccessText"
             android:textSize="11sp"
             android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnDeleteScan"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Taramayı sil"
+            android:padding="7dp"
+            android:src="@drawable/ic_delete"
+            android:visibility="gone"
+            app:tint="?attr/hsError" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

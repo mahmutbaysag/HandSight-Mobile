@@ -10,8 +10,17 @@
         android:id="@+id/previewView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/captureBottomBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/focusRing"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_focus_ring"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -19,100 +28,115 @@
         android:id="@+id/captureTopBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/hs_camera_overlay"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="12dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
             android:id="@+id/btnCaptureBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_glass_camera_circle"
             android:contentDescription="Geri"
+            android:padding="11dp"
             android:src="@drawable/ic_back"
             app:tint="@color/white" />
 
-        <TextView
+        <Space
             android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
+            android:background="@drawable/bg_glass_camera_dock"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
             android:text="@string/capture_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="16sp"
             android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <ImageButton
             android:id="@+id/btnFlash"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_glass_camera_circle"
             android:contentDescription="Flaş"
+            android:padding="11dp"
             android:src="@drawable/ic_flash"
             app:tint="@color/white" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/txtGuideHint"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:background="@drawable/bg_pill_primary"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
-        android:text="@string/capture_guide_text"
-        android:textColor="?attr/hsPrimaryDark"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@id/guideFrame"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <View
         android:id="@+id/guideFrame"
         android:layout_width="250dp"
         android:layout_height="310dp"
         android:background="@drawable/bg_guide_frame"
-        app:layout_constraintBottom_toTopOf="@id/captureBottomBar"
+        app:layout_constraintBottom_toTopOf="@id/qualityBadgesRow"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/captureTopBar" />
+        app:layout_constraintTop_toBottomOf="@id/captureTopBar"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/txtGuideHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_glass_camera_dock"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="8dp"
+        android:text="@string/capture_guide_text"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/guideFrame" />
 
     <LinearLayout
         android:id="@+id/qualityBadgesRow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
         android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/captureBottomBar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/guideFrame">
+        app:layout_constraintStart_toStartOf="parent">
 
         <TextView
+            android:id="@+id/txtLightBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_pill_success"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
+            android:background="@drawable/bg_glass_camera_dock"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="7dp"
             android:text="@string/quality_light_ok"
-            android:textColor="?attr/hsSuccessText"
+            android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/txtFocusBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill_success"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
+            android:background="@drawable/bg_glass_camera_dock"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="7dp"
             android:text="@string/quality_focus_ok"
-            android:textColor="?attr/hsSuccessText"
+            android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -121,11 +145,14 @@
         android:id="@+id/captureBottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="?attr/hsSurface"
+        android:layout_marginHorizontal="22dp"
+        android:layout_marginBottom="22dp"
+        android:background="@drawable/bg_glass_camera_dock"
+        android:elevation="6dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="18dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -134,10 +161,11 @@
             android:id="@+id/btnCaptureGallery"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_glass_camera_circle"
             android:contentDescription="@string/btn_pick_gallery"
+            android:padding="12dp"
             android:src="@drawable/ic_gallery"
-            app:tint="?attr/hsTextPrimary" />
+            app:tint="@color/white" />
 
         <Space
             android:layout_width="0dp"
@@ -146,11 +174,11 @@
 
         <ImageButton
             android:id="@+id/btnShutter"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
             android:background="@drawable/bg_shutter_button"
             android:contentDescription="@string/btn_open_camera"
-            android:padding="18dp"
+            android:padding="17dp"
             android:src="@drawable/ic_camera"
             app:tint="@color/white" />
 
@@ -163,10 +191,11 @@
             android:id="@+id/btnCaptureTips"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_glass_camera_circle"
             android:contentDescription="İpuçları"
+            android:padding="12dp"
             android:src="@drawable/ic_help"
-            app:tint="?attr/hsTextPrimary" />
+            app:tint="@color/white" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

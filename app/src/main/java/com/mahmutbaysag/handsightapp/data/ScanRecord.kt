@@ -15,5 +15,7 @@ data class ScanRecord(
     val onem: String,
     val bolum: String,
     val aciklama: String,
-    val goruntuYolu: String
+    val goruntuYolu: String,
+    val top3Ozeti: String = "",
+    val notMetni: String = ""
 )

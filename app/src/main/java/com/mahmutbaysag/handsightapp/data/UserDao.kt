@@ -1,6 +1,7 @@
 package com.mahmutbaysag.handsightapp.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -22,4 +23,7 @@ interface UserDao {
 
     @Query("SELECT * FROM Table_Users WHERE id = :userId LIMIT 1")
     suspend fun kullaniciGetir(userId: Int): User?
+
+    @Delete
+    suspend fun kullaniciSil(user: User)
 }

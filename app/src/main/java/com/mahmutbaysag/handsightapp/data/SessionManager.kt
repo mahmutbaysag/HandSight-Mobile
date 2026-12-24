@@ -36,4 +36,10 @@ class SessionManager(context: Context) {
     fun setThemeMode(mode: String) {
         settingsPrefs.edit().putString("theme_mode", mode).apply()
     }
+
+    fun hasAcceptedDisclaimer(): Boolean = settingsPrefs.getBoolean("disclaimer_accepted", false)
+
+    fun setAcceptedDisclaimer(accepted: Boolean) {
+        settingsPrefs.edit().putBoolean("disclaimer_accepted", accepted).apply()
+    }
 }

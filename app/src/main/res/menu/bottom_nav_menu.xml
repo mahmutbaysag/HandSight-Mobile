@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_history"
         android:title="@string/nav_history" />
     <item
+        android:id="@+id/nav_guide"
+        android:icon="@drawable/ic_book"
+        android:title="Rehber" />
+    <item
         android:id="@+id/nav_settings"
         android:icon="@drawable/ic_settings"
         android:title="@string/nav_settings" />

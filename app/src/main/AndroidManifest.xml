@@ -24,6 +24,12 @@
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity
+            android:name=".FindingDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ScanCompareActivity"
+            android:exported="false" />
+        <activity
             android:name=".ScanResultActivity"
             android:exported="false" />
         <activity

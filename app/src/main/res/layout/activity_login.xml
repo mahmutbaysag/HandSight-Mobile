@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/hsSurface"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="26dp"
             app:cardElevation="2dp"
             app:strokeColor="?attr/hsOutline"
             app:strokeWidth="1dp">
@@ -66,7 +66,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:hint="E-posta">
+                    android:hint="E-posta"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editLoginEmail"
@@ -81,6 +85,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="Şifre"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
                     app:endIconMode="password_toggle">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -100,7 +108,7 @@
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:backgroundTint="?attr/hsPrimary"
-                    app:cornerRadius="12dp" />
+                    app:cornerRadius="999dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGoRegister"
@@ -118,9 +126,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:background="@drawable/bg_notice_info"
             android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
             android:text="@string/disclaimer_non_diagnostic"
             android:textColor="?attr/hsTextMuted"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

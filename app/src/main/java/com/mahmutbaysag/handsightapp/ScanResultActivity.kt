@@ -18,6 +18,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.google.android.material.progressindicator.LinearProgressIndicator
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.mahmutbaysag.handsightapp.data.HandSightDatabase
 import com.mahmutbaysag.handsightapp.data.ScanRecord
 import com.mahmutbaysag.handsightapp.data.SessionManager
@@ -43,6 +47,8 @@ class ScanResultActivity : AppCompatActivity() {
     private var currentDepartment: String = ""
     private var currentDescription: String = ""
     private var currentDate: String = ""
+    private var currentTop3Summary: String = ""
+    private var currentNote: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applyTheme(this)
@@ -60,20 +66,53 @@ class ScanResultActivity : AppCompatActivity() {
         val txtInferenceInfo = findViewById<TextView>(R.id.txtInferenceInfo)
         val txtOverallStatus = findViewById<TextView>(R.id.txtOverallStatus)
         val txtTitle = findViewById<TextView>(R.id.txtFindingTitle)
-        val txtSeverity = findViewById<TextView>(R.id.txtFindingSeverity)
-        val txtConfidence = findViewById<TextView>(R.id.txtFindingConfidence)
+        val progressSimilarity = findViewById<CircularProgressIndicator>(R.id.progressSimilarity)
+        val txtRingPercent = findViewById<TextView>(R.id.txtRingPercent)
+        val txtDepartmentLabel = findViewById<TextView>(R.id.txtDepartmentLabel)
         val txtDepartment = findViewById<TextView>(R.id.txtFindingDepartment)
         val txtDescription = findViewById<TextView>(R.id.txtFindingDescription)
         val txtLowDataWarning = findViewById<TextView>(R.id.txtLowDataWarning)
+        val cardTop3 = findViewById<View>(R.id.cardTop3)
+        val cardScanNote = findViewById<View>(R.id.cardScanNote)
+        val layoutScanNote = findViewById<TextInputLayout>(R.id.layoutScanNote)
+        val editScanNote = findViewById<TextInputEditText>(R.id.editScanNote)
+        val txtSavedNote = findViewById<TextView>(R.id.txtSavedNote)
+        val cardEmergency = findViewById<View>(R.id.cardEmergencyWarning)
+        val btnNewScan = findViewById<MaterialButton>(R.id.btnNewScan)
         val btnSaveHistory = findViewById<MaterialButton>(R.id.btnSaveHistory)
+
+        val top3Rows = listOf(
+            Top3Row(
+                findViewById(R.id.txtTop3Name1),
+                findViewById(R.id.txtTop3Pct1),
+                findViewById(R.id.barTop3_1)
+            ),
+            Top3Row(
+                findViewById(R.id.txtTop3Name2),
+                findViewById(R.id.txtTop3Pct2),
+                findViewById(R.id.barTop3_2)
+            ),
+            Top3Row(
+                findViewById(R.id.txtTop3Name3),
+                findViewById(R.id.txtTop3Pct3),
+                findViewById(R.id.barTop3_3)
+            )
+        )
+
+        btnNewScan.setOnClickListener {
+            startActivity(Intent(this, CameraCaptureActivity::class.java))
+            finish()
+        }
 
         findViewById<ImageButton>(R.id.btnResultBack).setOnClickListener {
             finish()
         }
 
         findViewById<ImageButton>(R.id.btnShareResult).setOnClickListener {
+            val activeNote = if (currentNote.isNotBlank()) currentNote else editScanNote.text?.toString()?.trim().orEmpty()
+            val noteSection = if (activeNote.isNotBlank()) "\nNot: $activeNote" else ""
             val shareText = "$currentTitle - Görsel Benzerlik: %${(currentConfidence * 100).toInt()}\n" +
-                "$currentDepartment\n\n$currentDescription\n\n${getString(R.string.disclaimer_non_diagnostic)}"
+                "$currentDepartment$noteSection\n\n$currentDescription\n\n${getString(R.string.disclaimer_non_diagnostic)}"
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, shareText)
@@ -86,6 +125,7 @@ class ScanResultActivity : AppCompatActivity() {
 
         if (scanId != -1) {
             btnSaveHistory.visibility = View.GONE
+            (btnNewScan.layoutParams as? android.widget.LinearLayout.LayoutParams)?.marginEnd = 0
             lifecycleScope.launch {
                 val record = HandSightDatabase.getInstance(this@ScanResultActivity).scanDao().taramaGetir(scanId)
                 if (record != null) {
@@ -95,13 +135,50 @@ class ScanResultActivity : AppCompatActivity() {
                     currentDescription = record.aciklama
                     currentSeverity = record.onem
                     currentDate = record.tarih
+                    currentTop3Summary = record.top3Ozeti
+                    currentNote = record.notMetni
 
+                    val pct = (record.guven * 100).toInt()
                     txtDate.text = record.tarih
                     txtTitle.text = record.bulguAdi
-                    txtConfidence.text = "Görsel Benzerlik: %${(record.guven * 100).toInt()}"
-                    txtDepartment.text = record.bolum
+                    txtRingPercent.text = "%$pct"
+                    progressSimilarity.progress = pct
+                    txtInferenceInfo.text = "Kayıtlı Tarama"
+                    txtDepartmentLabel.text = if (record.bolum.startsWith("Önerilen Bölüm:")) "Önerilen Bölüm" else "Öneri"
+                    txtDepartment.text = record.bolum.removePrefix("Önerilen Bölüm:").trim()
                     txtDescription.text = record.aciklama
-                    applySeverityBadge(txtOverallStatus, txtSeverity, record.onem, record.bulguId)
+                    applySeverityBadge(txtOverallStatus, record.onem, record.bulguId)
+                    cardEmergency.visibility =
+                        if (record.onem == "YUKSEK" && record.bulguId != "SAGLIKLI" && record.bulguId != "BELIRSIZ") {
+                            View.VISIBLE
+                        } else {
+                            View.GONE
+                        }
+
+                    val repo = FindingsRepository(this@ScanResultActivity)
+                    val savedTop3 = parseTop3(record.top3Ozeti)
+                    if (savedTop3.isNotEmpty()) {
+                        cardTop3.visibility = View.VISIBLE
+                        for (i in top3Rows.indices) {
+                            val row = top3Rows[i]
+                            val pred = savedTop3.getOrNull(i)
+                            if (pred != null) {
+                                val predPct = (pred.confidence * 100).toInt()
+                                row.nameText.text = repo.getFinding(pred.labelId)?.displayName ?: pred.labelId
+                                row.percentText.text = "%$predPct"
+                                row.progressBar.progress = predPct
+                            }
+                        }
+                    }
+
+                    layoutScanNote.visibility = View.GONE
+                    if (record.notMetni.isNotBlank()) {
+                        cardScanNote.visibility = View.VISIBLE
+                        txtSavedNote.visibility = View.VISIBLE
+                        txtSavedNote.text = record.notMetni
+                    } else {
+                        cardScanNote.visibility = View.GONE
+                    }
 
                     if (record.goruntuYolu.isNotEmpty()) {
                         val file = File(record.goruntuYolu)
@@ -148,7 +225,7 @@ class ScanResultActivity : AppCompatActivity() {
                     currentConfidence = top.confidence
                     currentTitle = "Belirgin Bulgu Saptanmadı"
                     currentSeverity = "DUSUK"
-                    currentDepartment = "Önerilen Bölüm: Gerekirse Yeniden Çekim / Genel Kontrol"
+                    currentDepartment = "Yeniden çekim önerilir; şikayetiniz varsa genel kontrol yaptırabilirsiniz."
                     currentDescription = "Model güveni düşük (%${(top.confidence * 100).toInt()}). Daha net sonuç için tek tırnağı aydınlık bir ortamda, arka planı sade tutarak yakından çekin."
                 } else {
                     currentFindingId = top.labelId
@@ -157,18 +234,46 @@ class ScanResultActivity : AppCompatActivity() {
                     currentSeverity = finding?.severity ?: "DUSUK"
                     currentDepartment = if (finding != null && finding.departments.isNotEmpty()) {
                         "Önerilen Bölüm: ${finding.departments.joinToString(", ")}"
+                    } else if (top.labelId == "SAGLIKLI") {
+                        "Şu an için ek bir bölüm yönlendirmesi bulunmuyor."
                     } else {
-                        "Önerilen Bölüm: Genel Kontrol"
+                        "Genel kontrol için hekime danışabilirsiniz."
                     }
                     currentDescription = finding?.description ?: getString(R.string.disclaimer_non_diagnostic)
                 }
 
-                txtInferenceInfo.text = "Cihaz İçi Analiz (${result.inferenceTimeMs} ms)"
+                val pct = (currentConfidence * 100).toInt()
+                val hasDepartment = !isLowConfidence && finding != null && finding.departments.isNotEmpty()
+                txtInferenceInfo.text = "Cihaz İçi • ${result.inferenceTimeMs} ms"
                 txtTitle.text = currentTitle
-                txtConfidence.text = "Görsel Benzerlik: %${(currentConfidence * 100).toInt()}"
-                txtDepartment.text = currentDepartment
+                txtRingPercent.text = "%$pct"
+                progressSimilarity.progress = pct
+                txtDepartmentLabel.text = if (hasDepartment) "Önerilen Bölüm" else "Öneri"
+                txtDepartment.text = currentDepartment.removePrefix("Önerilen Bölüm:").trim()
                 txtDescription.text = currentDescription
-                applySeverityBadge(txtOverallStatus, txtSeverity, currentSeverity, currentFindingId)
+                applySeverityBadge(txtOverallStatus, currentSeverity, currentFindingId)
+                cardEmergency.visibility =
+                    if (currentSeverity == "YUKSEK" && currentFindingId != "SAGLIKLI" && currentFindingId != "BELIRSIZ") {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
+
+                currentTop3Summary = result.top3.joinToString("|") {
+                    "${it.labelId}:${String.format(Locale.US, "%.4f", it.confidence)}"
+                }
+
+                cardTop3.visibility = View.VISIBLE
+                for (i in top3Rows.indices) {
+                    val row = top3Rows[i]
+                    val pred = result.top3.getOrNull(i)
+                    if (pred != null) {
+                        val predPct = (pred.confidence * 100).toInt()
+                        row.nameText.text = repo.getFinding(pred.labelId)?.displayName ?: pred.labelId
+                        row.percentText.text = "%$predPct"
+                        row.progressBar.progress = predPct
+                    }
+                }
 
                 val secondConf = result.top3.getOrNull(1)?.confidence ?: 0f
                 if (isLowConfidence) {
@@ -193,6 +298,7 @@ class ScanResultActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            val userNote = editScanNote.text?.toString()?.trim().orEmpty()
             lifecycleScope.launch {
                 val savedPath = withContext(Dispatchers.IO) { saveBitmapLocally(currentBitmap) }
                 val record = ScanRecord(
@@ -204,7 +310,9 @@ class ScanResultActivity : AppCompatActivity() {
                     onem = currentSeverity,
                     bolum = currentDepartment,
                     aciklama = currentDescription,
-                    goruntuYolu = savedPath
+                    goruntuYolu = savedPath,
+                    top3Ozeti = currentTop3Summary,
+                    notMetni = userNote
                 )
                 HandSightDatabase.getInstance(this@ScanResultActivity).scanDao().taramaEkle(record)
                 mesaj("Tarama geçmişe kaydedildi.")
@@ -213,14 +321,37 @@ class ScanResultActivity : AppCompatActivity() {
         }
     }
 
-    private fun applySeverityBadge(overall: TextView, badge: TextView, severity: String, findingId: String) {
+    private data class Top3Row(
+        val nameText: TextView,
+        val percentText: TextView,
+        val progressBar: LinearProgressIndicator
+    )
+
+    private data class SavedPrediction(
+        val labelId: String,
+        val confidence: Float
+    )
+
+    private fun parseTop3(summary: String): List<SavedPrediction> {
+        val list = mutableListOf<SavedPrediction>()
+        if (summary.isBlank()) return list
+        for (entry in summary.split("|")) {
+            val parts = entry.split(":")
+            if (parts.size == 2) {
+                val conf = parts[1].toFloatOrNull()
+                if (conf != null) {
+                    list.add(SavedPrediction(parts[0], conf))
+                }
+            }
+        }
+        return list
+    }
+
+    private fun applySeverityBadge(overall: TextView, severity: String, findingId: String) {
         if (findingId == "SAGLIKLI" || findingId == "BELIRSIZ") {
-            overall.text = if (findingId == "SAGLIKLI") getString(R.string.status_no_findings) else "DÜŞÜK GÜVEN"
+            overall.text = if (findingId == "SAGLIKLI") "BULGU YOK" else "BELİRSİZ"
             overall.setBackgroundResource(R.drawable.bg_pill_success)
             overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsSuccessText))
-            badge.text = if (findingId == "SAGLIKLI") "BULGU YOK" else "BELİRSİZ"
-            badge.setBackgroundResource(R.drawable.bg_pill_success)
-            badge.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsSuccessText))
             return
         }
         val label = when (severity) {
@@ -229,11 +360,13 @@ class ScanResultActivity : AppCompatActivity() {
             else -> "DÜŞÜK ÖNEM"
         }
         overall.text = label
-        badge.text = label
-        overall.setBackgroundResource(R.drawable.bg_pill_warning)
-        overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsWarningText))
-        badge.setBackgroundResource(R.drawable.bg_pill_warning)
-        badge.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsWarningText))
+        if (severity == "YUKSEK") {
+            overall.setBackgroundResource(R.drawable.bg_pill_error)
+            overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsErrorText))
+        } else {
+            overall.setBackgroundResource(R.drawable.bg_pill_warning)
+            overall.setTextColor(ThemeHelper.resolveColor(this, R.attr.hsWarningText))
+        }
     }
 
     private fun loadBitmap(uri: Uri): Bitmap? {

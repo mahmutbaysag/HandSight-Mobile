@@ -105,6 +105,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/guideFrame" />
 
+    <TextView
+        android:id="@+id/txtZoomBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_glass_camera_dock"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:text="1.0x"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/qualityBadgesRow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <LinearLayout
         android:id="@+id/qualityBadgesRow"
         android:layout_width="wrap_content"
@@ -148,6 +165,8 @@
         android:layout_marginHorizontal="22dp"
         android:layout_marginBottom="22dp"
         android:background="@drawable/bg_glass_camera_dock"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:elevation="6dp"
         android:gravity="center"
         android:orientation="horizontal"

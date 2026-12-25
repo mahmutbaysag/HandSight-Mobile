@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.TextView
 import com.mahmutbaysag.handsightapp.data.mesaj
 import androidx.activity.enableEdgeToEdge
@@ -55,10 +56,31 @@ class ScanResultActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_scan_result)
+        val scrollView = findViewById<ScrollView>(R.id.resultScrollView)
+        val resultBottomBar = findViewById<View>(R.id.resultBottomBar)
+        val cardScanNote = findViewById<View>(R.id.cardScanNote)
+        val editScanNote = findViewById<TextInputEditText>(R.id.editScanNote)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.resultRoot)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, ime.bottom))
+            resultBottomBar.visibility = if (imeVisible) View.GONE else View.VISIBLE
+            if (imeVisible && editScanNote.hasFocus()) {
+                scrollView.post {
+                    scrollView.smoothScrollTo(0, cardScanNote.bottom)
+                }
+            }
             insets
+        }
+
+        editScanNote.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                scrollView.postDelayed({
+                    scrollView.smoothScrollTo(0, cardScanNote.bottom)
+                }, 220)
+            }
         }
 
         val imgPreview = findViewById<ImageView>(R.id.imgResultPreview)
@@ -73,13 +95,13 @@ class ScanResultActivity : AppCompatActivity() {
         val txtDescription = findViewById<TextView>(R.id.txtFindingDescription)
         val txtLowDataWarning = findViewById<TextView>(R.id.txtLowDataWarning)
         val cardTop3 = findViewById<View>(R.id.cardTop3)
-        val cardScanNote = findViewById<View>(R.id.cardScanNote)
         val layoutScanNote = findViewById<TextInputLayout>(R.id.layoutScanNote)
-        val editScanNote = findViewById<TextInputEditText>(R.id.editScanNote)
         val txtSavedNote = findViewById<TextView>(R.id.txtSavedNote)
         val cardEmergency = findViewById<View>(R.id.cardEmergencyWarning)
         val btnNewScan = findViewById<MaterialButton>(R.id.btnNewScan)
         val btnSaveHistory = findViewById<MaterialButton>(R.id.btnSaveHistory)
+        val btnShareResult = findViewById<ImageButton>(R.id.btnShareResult)
+        btnShareResult.isEnabled = false
 
         val top3Rows = listOf(
             Top3Row(
@@ -108,7 +130,7 @@ class ScanResultActivity : AppCompatActivity() {
             finish()
         }
 
-        findViewById<ImageButton>(R.id.btnShareResult).setOnClickListener {
+        btnShareResult.setOnClickListener {
             val activeNote = if (currentNote.isNotBlank()) currentNote else editScanNote.text?.toString()?.trim().orEmpty()
             val noteSection = if (activeNote.isNotBlank()) "\nNot: $activeNote" else ""
             val shareText = "$currentTitle - Görsel Benzerlik: %${(currentConfidence * 100).toInt()}\n" +
@@ -188,6 +210,7 @@ class ScanResultActivity : AppCompatActivity() {
                             }
                         }
                     }
+                    btnShareResult.isEnabled = true
                 }
             }
         } else if (imageUriStr != null) {
@@ -197,7 +220,16 @@ class ScanResultActivity : AppCompatActivity() {
             btnSaveHistory.isEnabled = false
 
             lifecycleScope.launch {
-                val bitmap = withContext(Dispatchers.IO) { loadBitmap(uri) }
+                val bitmap = withContext(Dispatchers.IO) {
+                    val loaded = loadBitmap(uri)
+                    if (uri.scheme == "file" && uri.path != null) {
+                        val tempFile = File(uri.path!!)
+                        if (tempFile.parentFile == cacheDir && tempFile.name.startsWith("capture_")) {
+                            tempFile.delete()
+                        }
+                    }
+                    loaded
+                }
                 if (bitmap == null) {
                     mesaj("Görüntü yüklenemedi.")
                     finish()
@@ -288,6 +320,7 @@ class ScanResultActivity : AppCompatActivity() {
                 }
 
                 btnSaveHistory.isEnabled = true
+                btnShareResult.isEnabled = true
             }
         }
 
@@ -299,6 +332,7 @@ class ScanResultActivity : AppCompatActivity() {
             }
 
             val userNote = editScanNote.text?.toString()?.trim().orEmpty()
+            btnSaveHistory.isEnabled = false
             lifecycleScope.launch {
                 val savedPath = withContext(Dispatchers.IO) { saveBitmapLocally(currentBitmap) }
                 val record = ScanRecord(

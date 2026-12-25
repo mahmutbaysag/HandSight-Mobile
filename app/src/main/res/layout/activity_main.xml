@@ -46,6 +46,9 @@
             style="@style/Widget.Material3.Chip.Assist"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:maxWidth="170dp"
             android:text="@string/profile_chip_sample"
             android:textColor="?attr/hsTextPrimary"
             android:textSize="12sp"
@@ -76,7 +79,7 @@
         android:paddingVertical="6dp"
         android:text="@string/disclaimer_non_diagnostic"
         android:textColor="?attr/hsTextSecondary"
-        android:textSize="10sp"
+        android:textSize="11sp"
         app:layout_constraintBottom_toTopOf="@id/bottomNavCard"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

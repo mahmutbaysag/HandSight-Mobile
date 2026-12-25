@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -41,9 +42,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlin.math.abs
 import kotlin.math.max
 
 class CameraCaptureActivity : AppCompatActivity() {
@@ -53,7 +56,11 @@ class CameraCaptureActivity : AppCompatActivity() {
     private lateinit var focusRing: View
     private lateinit var txtLightBadge: TextView
     private lateinit var txtFocusBadge: TextView
+    private lateinit var txtZoomBadge: TextView
     private lateinit var btnFlash: ImageButton
+    private lateinit var btnShutter: ImageButton
+    private lateinit var btnCaptureGallery: ImageButton
+    private lateinit var btnCaptureTips: ImageButton
 
     private var imageCapture: ImageCapture? = null
     private var camera: Camera? = null
@@ -61,6 +68,10 @@ class CameraCaptureActivity : AppCompatActivity() {
     private var lastAnalysisMs = 0L
     private lateinit var analysisExecutor: ExecutorService
     private lateinit var scaleGestureDetector: ScaleGestureDetector
+    private var shutterDownRawX = 0f
+    private var shutterStartLinearZoom = 0f
+    private var shutterDragging = false
+    private var isCapturing = false
 
     private val cameraPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -97,9 +108,14 @@ class CameraCaptureActivity : AppCompatActivity() {
         focusRing = findViewById(R.id.focusRing)
         txtLightBadge = findViewById(R.id.txtLightBadge)
         txtFocusBadge = findViewById(R.id.txtFocusBadge)
+        txtZoomBadge = findViewById(R.id.txtZoomBadge)
         btnFlash = findViewById(R.id.btnFlash)
+        btnShutter = findViewById(R.id.btnShutter)
+        btnCaptureGallery = findViewById(R.id.btnCaptureGallery)
+        btnCaptureTips = findViewById(R.id.btnCaptureTips)
 
         setupGestures()
+        setupShutterSlideZoom()
 
         findViewById<ImageButton>(R.id.btnCaptureBack).setOnClickListener {
             finish()
@@ -117,15 +133,11 @@ class CameraCaptureActivity : AppCompatActivity() {
             mesaj(if (flashEnabled) "Flaş açıldı" else "Flaş kapatıldı")
         }
 
-        findViewById<ImageButton>(R.id.btnCaptureGallery).setOnClickListener {
+        btnCaptureGallery.setOnClickListener {
             pickImageLauncher.launch(arrayOf("image/*"))
         }
 
-        findViewById<ImageButton>(R.id.btnShutter).setOnClickListener {
-            takePhoto()
-        }
-
-        findViewById<ImageButton>(R.id.btnCaptureTips).setOnClickListener {
+        btnCaptureTips.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Çekim İpuçları")
                 .setMessage(getString(R.string.capture_tips_msg))
@@ -146,6 +158,7 @@ class CameraCaptureActivity : AppCompatActivity() {
                     val nextZoom = (zoomState.zoomRatio * detector.scaleFactor)
                         .coerceIn(zoomState.minZoomRatio, zoomState.maxZoomRatio)
                     cam.cameraControl.setZoomRatio(nextZoom)
+                    updateZoomBadge(nextZoom)
                     return true
                 }
             }
@@ -159,6 +172,88 @@ class CameraCaptureActivity : AppCompatActivity() {
             }
             true
         }
+    }
+
+    private fun setupShutterSlideZoom() {
+        val touchSlop = ViewConfiguration.get(this).scaledTouchSlop
+        val density = resources.displayMetrics.density
+        val maxVisualShiftPx = 56f * density
+        val dragSensitivityPx = 240f * density
+
+        btnShutter.setOnTouchListener { view, event ->
+            if (isCapturing) return@setOnTouchListener true
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    shutterDownRawX = event.rawX
+                    shutterStartLinearZoom = camera?.cameraInfo?.zoomState?.value?.linearZoom ?: 0f
+                    shutterDragging = false
+                    true
+                }
+
+                MotionEvent.ACTION_MOVE -> {
+                    val deltaX = event.rawX - shutterDownRawX
+                    if (!shutterDragging && abs(deltaX) > touchSlop) {
+                        shutterDragging = true
+                        btnCaptureGallery.animate().alpha(0.2f).setDuration(120).start()
+                        btnCaptureTips.animate().alpha(0.2f).setDuration(120).start()
+                    }
+                    if (shutterDragging) {
+                        btnShutter.translationX = deltaX.coerceIn(-maxVisualShiftPx, maxVisualShiftPx)
+                        val cam = camera
+                        if (cam != null) {
+                            val nextLinear = (shutterStartLinearZoom + (deltaX / dragSensitivityPx))
+                                .coerceIn(0f, 1f)
+                            cam.cameraControl.setLinearZoom(nextLinear)
+                            cam.cameraInfo.zoomState.value?.zoomRatio?.let { updateZoomBadge(it) }
+                        }
+                    }
+                    true
+                }
+
+                MotionEvent.ACTION_UP -> {
+                    if (shutterDragging) {
+                        resetShutterSlider()
+                    } else {
+                        view.performClick()
+                        takePhoto()
+                    }
+                    shutterDragging = false
+                    true
+                }
+
+                MotionEvent.ACTION_CANCEL -> {
+                    if (shutterDragging) {
+                        resetShutterSlider()
+                    }
+                    shutterDragging = false
+                    true
+                }
+
+                else -> false
+            }
+        }
+    }
+
+    private fun resetShutterSlider() {
+        btnShutter.animate().translationX(0f).setDuration(180).start()
+        btnCaptureGallery.animate().alpha(1f).setDuration(150).start()
+        btnCaptureTips.animate().alpha(1f).setDuration(150).start()
+        val currentZoom = camera?.cameraInfo?.zoomState?.value?.zoomRatio ?: 1f
+        if (currentZoom <= 1.05f) {
+            txtZoomBadge.animate()
+                .alpha(0f)
+                .setStartDelay(500)
+                .setDuration(220)
+                .withEndAction { txtZoomBadge.visibility = View.GONE }
+                .start()
+        }
+    }
+
+    private fun updateZoomBadge(zoomRatio: Float) {
+        txtZoomBadge.animate().cancel()
+        txtZoomBadge.alpha = 1f
+        txtZoomBadge.visibility = View.VISIBLE
+        txtZoomBadge.text = String.format(Locale.US, "%.1fx", zoomRatio)
     }
 
     private fun focusAt(x: Float, y: Float) {
@@ -238,6 +333,11 @@ class CameraCaptureActivity : AppCompatActivity() {
                     imageCapture,
                     imageAnalysis
                 )
+                camera?.cameraInfo?.zoomState?.observe(this) { state ->
+                    if (shutterDragging || state.zoomRatio > 1.05f) {
+                        updateZoomBadge(state.zoomRatio)
+                    }
+                }
             } catch (_: Exception) {
                 mesaj("Kamera başlatılamadı.")
             }
@@ -318,12 +418,15 @@ class CameraCaptureActivity : AppCompatActivity() {
     }
 
     private fun takePhoto() {
+        if (isCapturing) return
         val capture = imageCapture
         if (capture == null) {
             mesaj("Kamera hazır değil, galeriden seçebilirsiniz.")
             return
         }
 
+        isCapturing = true
+        btnShutter.isEnabled = false
         val photoFile = File(cacheDir, "capture_${System.currentTimeMillis()}.jpg")
         val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile).build()
 
@@ -352,6 +455,8 @@ class CameraCaptureActivity : AppCompatActivity() {
                 }
 
                 override fun onError(exception: ImageCaptureException) {
+                    isCapturing = false
+                    btnShutter.isEnabled = true
                     mesaj("Fotoğraf çekilemedi: ${exception.message}")
                 }
             }

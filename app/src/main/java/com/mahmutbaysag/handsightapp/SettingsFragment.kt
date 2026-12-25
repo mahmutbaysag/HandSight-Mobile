@@ -57,6 +57,10 @@ class SettingsFragment : Fragment() {
             startActivity(Intent(ctx, ProfileActivity::class.java))
         }
 
+        view.findViewById<MaterialButton>(R.id.btnPrivacyInfo).setOnClickListener {
+            showPrivacyDialog()
+        }
+
         view.findViewById<MaterialButton>(R.id.btnAboutApp).setOnClickListener {
             showAboutDialog()
         }
@@ -72,6 +76,20 @@ class SettingsFragment : Fragment() {
         view.findViewById<MaterialButton>(R.id.btnDeleteAccount).setOnClickListener {
             confirmDeleteAccount()
         }
+    }
+
+    private fun showPrivacyDialog() {
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx)
+            .setTitle("Gizlilik ve Veri Güvenliği")
+            .setMessage(
+                "• İnternet izni kullanılmaz; tüm analizler cihaz içinde çalışır.\n" +
+                    "• Parolalar tuzlanmış PBKDF2-HMAC-SHA256 ile özetlenerek saklanır.\n" +
+                    "• Otomatik bulut yedeklemesi kapalıdır (allowBackup=false).\n" +
+                    "• İstediğiniz zaman tüm taramaları veya hesabınızı kalıcı olarak silebilirsiniz."
+            )
+            .setPositiveButton("Tamam", null)
+            .show()
     }
 
     private fun showAboutDialog() {

@@ -2,6 +2,7 @@ package com.mahmutbaysag.handsightapp
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -29,9 +30,15 @@ class MainActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        val disclaimerBanner = findViewById<View>(R.id.disclaimerBanner)
+        val bottomNavCard = findViewById<View>(R.id.bottomNavCard)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, maxOf(systemBars.bottom, ime.bottom))
+            disclaimerBanner.visibility = if (imeVisible) View.GONE else View.VISIBLE
+            bottomNavCard.visibility = if (imeVisible) View.GONE else View.VISIBLE
             WindowInsetsCompat.CONSUMED
         }
 

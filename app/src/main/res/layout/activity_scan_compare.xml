@@ -142,7 +142,7 @@
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
                             android:textColor="?attr/hsSuccessText"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -236,7 +236,7 @@
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
                             android:textColor="?attr/hsSuccessText"
-                            android:textSize="10sp"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
 
                         <TextView

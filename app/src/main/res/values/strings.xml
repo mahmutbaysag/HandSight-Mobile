@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">HandSight</string>
-    <string name="profile_chip_sample">Ahmet, 24</string>
+    <string name="profile_chip_sample">Ad Soyad</string>
     <string name="privacy_badge">Cihaz İçi Analiz</string>
 
     <string name="hero_title">Yeni Tırnak Taraması</string>
@@ -10,10 +10,6 @@
     <string name="recent_scans_title">Son Taramalar</string>
     <string name="status_no_findings">Bulgu Yok</string>
     <string name="status_medium">Orta Önem</string>
-    <string name="sample_date_1">19 Aralık 2026</string>
-    <string name="sample_date_2">12 Aralık 2026</string>
-    <string name="sample_scan_desc_1">Tırnak yüzeyinde belirgin bulgu saptanmadı</string>
-    <string name="sample_scan_desc_2">Terry tırnağı görsel benzerliği</string>
 
     <string name="nav_home">Ana Sayfa</string>
     <string name="nav_history">Geçmiş</string>
@@ -26,14 +22,10 @@
     <string name="capture_tips_msg">Doğal veya beyaz ışıkta, tırnak yüzeyi net ve ojesiz olacak şekilde çekim yapın.</string>
 
     <string name="result_title">Tarama Sonucu</string>
-    <string name="result_findings_header">Tespit Edilen Görsel Bulgular</string>
     <string name="sample_finding_title">Terry Tırnağı</string>
-    <string name="sample_finding_badge">ORTA ÖNEM</string>
-    <string name="sample_finding_conf">Görsel Benzerlik: %82</string>
     <string name="sample_finding_dept">Önerilen Bölüm: Dahiliye</string>
     <string name="sample_finding_desc">Bu bulgu bazı durumlarda karaciğer veya diyabetle ilişkili olabilir ancak başka nedenleri de vardır. Bir doktora danışmanız önerilir.</string>
     <string name="btn_save_history">Geçmişe Kaydet</string>
-    <string name="msg_saved_toast">Tarama sonucu geçmişe kaydedildi (örnek).</string>
 
     <string name="disclaimer_non_diagnostic">Bu uygulama tıbbi tanı koymaz, yalnızca görsel bulgu raporu sunar.</string>
     <string name="disclaimer_emergency">Nefes darlığı, göğüs ağrısı, yüksek ateş, bilinç bulanıklığı gibi şikayetleriniz varsa uygulamayı beklemeden acile başvurun.</string>
@@ -41,5 +33,4 @@
     <string name="history_subtitle">Önceki tırnak taramalarınız cihazda güvenle saklanır.</string>
     <string name="settings_title">Ayarlar ve Gizlilik</string>
     <string name="settings_privacy_desc">Tüm görüntüler ve analiz sonuçları yalnızca cihazınızda tutulur; sunucuya gönderilmez.</string>
-    <string name="settings_model_info">Aktif Model: Tırnak Sınıflandırıcı (TFLite - Hazırlanıyor)</string>
 </resources>

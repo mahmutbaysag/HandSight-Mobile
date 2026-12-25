@@ -1,6 +1,7 @@
 package com.mahmutbaysag.handsightapp.data
 
 import android.content.Context
+import java.util.Locale
 
 class SessionManager(context: Context) {
 
@@ -21,10 +22,17 @@ class SessionManager(context: Context) {
     fun getUserId(): Int = prefs.getInt("user_id", -1)
 
     fun getDisplayLabel(): String {
-        val name = prefs.getString("ad_soyad", "Misafir") ?: "Misafir"
-        val firstName = name.trim().split(" ").firstOrNull().orEmpty().ifEmpty { "Kullanıcı" }
-        val yas = prefs.getInt("yas", 0)
-        return if (yas > 0) "$firstName, $yas" else firstName
+        val raw = prefs.getString("ad_soyad", "")?.trim().orEmpty()
+        if (raw.isEmpty()) return "Kullanıcı"
+        val tr = Locale.forLanguageTag("tr-TR")
+        val formattedWords = mutableListOf<String>()
+        for (word in raw.split(Regex("\\s+"))) {
+            if (word.isEmpty()) continue
+            val lower = word.lowercase(tr)
+            val capitalized = lower.substring(0, 1).uppercase(tr) + lower.substring(1)
+            formattedWords.add(capitalized)
+        }
+        return formattedWords.joinToString(" ").ifEmpty { "Kullanıcı" }
     }
 
     fun clear() {

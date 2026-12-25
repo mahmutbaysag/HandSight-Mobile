@@ -32,6 +32,7 @@ class HistoryFragment : Fragment() {
 
     private lateinit var historyContainer: LinearLayout
     private lateinit var txtCompareHint: TextView
+    private lateinit var txtHistorySummary: TextView
     private lateinit var btnToggleCompare: MaterialButton
 
     private var allScans: List<ScanRecord> = emptyList()
@@ -53,6 +54,7 @@ class HistoryFragment : Fragment() {
 
         historyContainer = view.findViewById(R.id.historyScansContainer)
         txtCompareHint = view.findViewById(R.id.txtCompareHint)
+        txtHistorySummary = view.findViewById(R.id.txtHistorySummary)
         btnToggleCompare = view.findViewById(R.id.btnToggleCompare)
 
         btnToggleCompare.setOnClickListener {
@@ -111,8 +113,27 @@ class HistoryFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             allScans = scanDao.taramalariGetir(userId)
+            updateSummary()
             renderFilteredHistory()
         }
+    }
+
+    private fun updateSummary() {
+        if (allScans.isEmpty()) {
+            txtHistorySummary.visibility = View.GONE
+            return
+        }
+        var healthyCount = 0
+        var highCount = 0
+        for (scan in allScans) {
+            if (scan.bulguId == "SAGLIKLI" || scan.bulguId == "BELIRSIZ") {
+                healthyCount++
+            } else if (scan.onem == "YUKSEK") {
+                highCount++
+            }
+        }
+        txtHistorySummary.visibility = View.VISIBLE
+        txtHistorySummary.text = "Toplam ${allScans.size} tarama • $healthyCount bulgu yok/belirsiz • $highCount yüksek önem"
     }
 
     private fun renderFilteredHistory() {

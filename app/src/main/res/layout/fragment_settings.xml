@@ -148,6 +148,18 @@
             app:strokeColor="?attr/hsOutline" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrivacyInfo"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:text="Gizlilik ve Veri Güvenliği"
+            android:textAllCaps="false"
+            android:textColor="?attr/hsPrimaryDark"
+            app:cornerRadius="999dp"
+            app:strokeColor="?attr/hsOutline" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAboutApp"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"

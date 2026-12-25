@@ -15,9 +15,6 @@ interface UserDao {
     @Update
     suspend fun kullaniciGuncelle(user: User)
 
-    @Query("SELECT * FROM Table_Users WHERE email = :email AND sifre = :sifre LIMIT 1")
-    suspend fun girisKontrol(email: String, sifre: String): User?
-
     @Query("SELECT * FROM Table_Users WHERE email = :email LIMIT 1")
     suspend fun emailKontrol(email: String): User?
 
